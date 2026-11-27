@@ -34,11 +34,6 @@ static auto sArchiSettingToDusklight = std::to_array<SettingsNameConvert>({
     {"NPC Items Shuffled", "Gifts From NPCs"},
     {"Shop Items Shuffled", "Shop Items"},
     {"Hidden Skills Shuffled", "Hidden Skills"},
-    {"Skip Prologue", "Skip Prologue"},
-    {"Faron Twilight Cleared", "Faron Twilight Cleared"},
-    {"Eldin Twilight Cleared", "Eldin Twilight Cleared"},
-    {"Lanayru Twilight Cleared", "Lanayru Twilight Cleared"},
-    {"Skip MDH", "Skip Midna's Desperate Hour"},
     {"Open Map", "Unlock Map Regions"},
     {"Increase Wallet", "Logic Increase Wallet Capacity"},
     {"Transform Anywhere", "Logic Transform Anywhere"},
@@ -50,10 +45,18 @@ static auto sArchiSettingToDusklight = std::to_array<SettingsNameConvert>({
     {"Goron Mines Entrance Requirements", "Goron Mines Entrance"},
     {"Palace of Twilight Requirements", "Palace of Twilight Requirements"},
     {"Faron Woods Logic", "Faron Woods Logic"},
-{"Starting ToD", "Starting Time of Day"},
-   {"Skip Major Cutscenes", "Skip Major Cutscenes"},
-{"Skip Minor Cutscenes", "Skip Minor Cutscenes"},
-   {"Open Door of Time", "Open Door of Time"},
+    {"Starting ToD", "Starting Time of Day"},
+    {"Skip Major Cutscenes", "Skip Major Cutscenes"},
+    {"Skip Minor Cutscenes", "Skip Minor Cutscenes"},
+    {"Open Door of Time", "Open Door of Time"},
+    {"Castle Shortcut", "Lower Hyrule Castle Chandelier"},
+    {"Goron Mines Shortcut", "Active Goron Mines Magnets"},
+    {"Temple of Time Sword Requirement", "Temple of Time Sword Requirement"},
+    {"Sacred Grove Entrance Requirements", "Sacred Grove Does Not Require Skull Kid"},
+
+    {"Ilia Quest", "Ilia Memory Quest"},
+    {"Skip Bridge Donation", "Skip Bridge Donation"},
+    {"Small Keys On Bosses", "Small Keys on Bosses"},
 
     {"Dungeon Rewards Progression", "Dungeon Rewards Can Be Anywhere", {
          // these two are functionally identical in terms of tracker logic, so treat it as such
@@ -83,7 +86,15 @@ static auto sArchiSettingToDusklight = std::to_array<SettingsNameConvert>({
     {"Poes Shuffled", "Poe Souls", {
         {"Yes", "All"},
         {"No", "Vanilla"}
-    }}
+    }},
+});
+
+static auto sArchiDefaultSettings = std::to_array<std::pair<std::string, std::string>>({
+    {"Skip Prologue", "On"},
+    {"Faron Twilight Cleared", "On"},
+    {"Eldin Twilight Cleared", "On"},
+    {"Lanayru Twilight Cleared", "On"},
+    {"Skip Midna's Desperate Hour", "On"}
 });
 
 const SettingsNameConvert& GetAPSettingNameConvert(const std::string& apSettingName) {
@@ -97,6 +108,18 @@ const SettingsNameConvert& GetAPSettingNameConvert(const std::string& apSettingN
 void createConfigFromArchiSettings(seedgen::config::Config& config,
     const nlohmann::json& apSettingsJson) {
     auto& settings_map = config.GetSettings().GetMap();
+
+    std::vector<std::string> remainingSettings;
+    for (const auto& entry : sArchiSettingToDusklight) {
+        if (!entry.apName.empty())
+            remainingSettings.push_back(entry.apName);
+    }
+
+    // fill default settings assumed in ap rando but not dusklight
+    for (const auto& [settingName, settingValue] : sArchiDefaultSettings) {
+        auto& setting = settings_map.at(settingName);
+        setting.SetCurrentOption(settingValue);
+    }
 
     auto items = apSettingsJson.items();
     // update settings using ap config
@@ -115,39 +138,42 @@ void createConfigFromArchiSettings(seedgen::config::Config& config,
         } else if (apSettingName == "Castle Requirements") {
             auto& setting = settings_map.at("Hyrule Barrier Requirements");
 
-            // ap assumes max mirror shards/fused shadows/dungeons, so update those settings as well
-
-            if(apSettingValue == "Open")
-                setting.SetCurrentOption("Open");
-            else if(apSettingValue == "Vanilla")
-                setting.SetCurrentOption("Vanilla");
-            else if(apSettingValue == "Fused Shadows") {
-                setting.SetCurrentOption("Fused Shadows");
-                settings_map.at("Hyrule Barrier Fused Shadows").SetCurrentOption("3");
-            }else if(apSettingValue == "Mirror Shards") {
-                setting.SetCurrentOption("Mirror Shards");
-                settings_map.at("Hyrule Barrier Mirror Shards").SetCurrentOption("4");
-            }else if(apSettingValue == "All Dungeons") {
-                setting.SetCurrentOption("Dungeons");
-                settings_map.at("Hyrule Barrier Dungeons").SetCurrentOption("8");
+            setting.SetCurrentOption(apSettingValue);
+            if (apSettingValue != "Open") {
+                auto reqSettingStr = std::format("Hyrule Barrier {}", apSettingValue);
+                auto requirementValue = apSettingsJson["Castle Requirements Count"].get<std::string>();
+                settings_map.at(reqSettingStr).SetCurrentOption(requirementValue);
             }
-        }else if (apSettingName == "Temple of Time Entrance Requirements") {
-            auto& setting = settings_map.at("Sacred Grove Does Not Require Skull Kid");
-            auto& setting2 = settings_map.at("Temple of Time Sword Requirement");
+        } else if (apSettingName == "Castle Big Key Requirements") {
+            auto& setting = settings_map.at("Hyrule Castle Big Key Requirements");
+            setting.SetCurrentOption(apSettingValue);
 
-            if(apSettingValue == "Closed") {
-                setting.SetCurrentOption("Off");
-                setting2.SetCurrentOption("Master Sword");
-            }else if (apSettingValue == "Open Grove") {
-                setting.SetCurrentOption("On");
-                setting2.SetCurrentOption("Master Sword");
-            }else if (apSettingValue == "Open") {
-                setting.SetCurrentOption("On");
-                setting2.SetCurrentOption("None");
+            if (apSettingValue != "None") {
+                auto reqSettingStr = std::format("Hyrule Castle Big Key {}", apSettingValue);
+                auto requirementValue = apSettingsJson["Castle Big Key Requirements Count"].get<std::string>();
+                settings_map.at(reqSettingStr).SetCurrentOption(requirementValue);
             }
+        // settings that are either read elsewhere, or do not matter for local seed data
+        }else if (apSettingName == "Castle Requirements Count" ||
+                apSettingName == "Castle Big Key Requirements Count" ||apSettingName == "Dungeons Shuffled" ||
+                apSettingName == "Early Shadow Crystal" || apSettingName == "Fast Iron Boots" ||
+                apSettingName == "Heart Pieces Shuffled" || apSettingName == "Increase Spinner Speed" ||
+                apSettingName == "Instant Message Text" || apSettingName == "Modify Shop Models" ||
+                apSettingName == "Overworld Shuffled" || apSettingName == "Quick Transform" ||
+                apSettingName == "Wallet Size" || apSettingName == "Small Keys On Bosses") {
+            continue;
         }else {
             mods::log::debug("Missing Setting: {} Value: {}", apSettingName, apSettingValue);
+            continue;
         }
+
+        if (auto foundIt = std::ranges::find(remainingSettings, apSettingName); foundIt != remainingSettings.end()) {
+            remainingSettings.erase(foundIt);
+        }
+    }
+
+    for (const auto& apSettingName : remainingSettings) {
+        mods::log::debug("Unused Setting Convert: {}", apSettingName);
     }
 }
 

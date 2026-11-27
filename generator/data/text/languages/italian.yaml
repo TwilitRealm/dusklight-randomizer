@@ -7535,7 +7535,7 @@ Mirror Shard 1 Get Item Text:
 Archipelago Item Get Item Text:
   Standard:
     Text: |-
-      <fast>You found <yellow>{}<white>'s <red>{}<white>!
+      <fast>Hai ricevuto <red>{}<white> da parte di <yellow>{}<white>!
 
 Poe Soul Get Item Text:
   Standard:

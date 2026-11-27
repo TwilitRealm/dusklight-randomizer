@@ -2,6 +2,7 @@
 
 #include <queue>
 
+#include "flags.h"
 #include "item_ids.h"
 #include "paths.hpp"
 #include "session.hpp"
@@ -11,6 +12,7 @@
 #include "../generator/logic/location.hpp"
 #include "archi/ap_settings_convert.hpp"
 #include "d/d_com_inf_game.h"
+#include "d/d_map_path_dmap.h"
 #include "JSystem/JStudio/JStudio/ctb.h"
 #include "mods/svc/log.hpp"
 #include "mods/svc/websocket.hpp"
@@ -24,6 +26,7 @@ static constexpr int ARCHI_ITEM_OFFSET = 2320000;
 struct GameDataPackage {
     std::string checksum;
     std::map<int, std::string> slotItemIdToName;
+    std::map<int, std::string> slotLocationIdToName;
 };
 
 struct LocationDataOffWorld {
@@ -36,12 +39,82 @@ struct RoomSlotData {
     std::string slotGame;
 };
 
+struct CurrentStageInfo {
+    bool changed;
+    std::string stageName;
+    int layer;
+    int room;
+    u8 floor;
+};
+
+static const std::unordered_map<std::string, std::string> gameStageNameToTrackerName = {
+    {"D_MN01",  "Lakebed Temple"},
+    {"D_MN04",  "Goron Mines"},
+    {"D_MN05",  "Forest Temple"},
+    {"D_MN06",  "Temple of Time"},
+    {"D_MN07",  "City in the Sky"},
+    {"D_MN08",  "Palace of Twilight"},
+    {"D_MN09",  "Hyrule Castle"},
+    {"D_MN10",  "Arbiter's Grounds"},
+    {"D_MN11",  "Snowpeak Ruins"},
+    {"D_SB00",  "Ice Block Cave"},
+    {"D_SB01",  "Cave or Ordeals"},
+    {"D_SB02",  "Kakariko Gorge Lantern Cave"},
+    {"D_SB03",  "Lake Hylia Lantern Cave"},
+    {"D_SB04",  "Goron Stockcave"},
+    {"D_SB05",  "Grotto 1"},
+    {"D_SB06",  "Grotto 2"},
+    {"D_SB07",  "Grotto 3"},
+    {"D_SB08",  "Grotto 4"},
+    {"D_SB09",  "Grotto 5"},
+    {"D_SB10",  "Faron Woods Cave"},
+    {"F_SP00",  "Ordon Ranch"},
+    {"F_SP102", "Title Screen"},
+    {"F_SP103", "Ordon Village"},
+    {"F_SP104", "Ordon Spring"},
+    {"F_SP108", "Faron Woods"},
+    {"F_SP109", "Kakariko Village"},
+    {"F_SP110", "Death Mountain"},
+    {"F_SP111", "Kakariko Graveyard"},
+    {"F_SP112", "Zora's River"},
+    {"F_SP113", "Zora's Domain"},
+    {"F_SP114", "Snowpeak"},
+    {"F_SP115", "Lake Hylia"},
+    {"F_SP116", "Hyrule Castle Town"},
+    {"F_SP117", "Sacred Grove"},
+    {"F_SP118", "Bulblin Camp"},
+    {"F_SP121", "Hyrule Field"},
+    {"F_SP122", "Castle Town Fields"},
+    {"F_SP123", "King Bulbin Fights"},
+    {"F_SP124", "Gerudo Desert"},
+    {"F_SP125", "Mirror Chamber"},
+    {"F_SP126", "Upper Zora's River"},
+    {"F_SP127", "Fishing Pond"},
+    {"F_SP128", "Hidden Village"},
+    {"F_SP200", "Shade's Realm"},
+    {"R_SP01",  "Ordon Interiors"},
+    {"R_SP107", "Sewers"},
+    {"R_SP108", "Coro's Lantern Shop"},
+    {"R_SP109", "Kakriko Interiors"},
+    {"R_SP110", "Death Mountain Sumo Hall"},
+    {"R_SP116", "Hyrule Castle Town Interiors (Telma's bar)"},
+    {"R_SP127", "Hena's Cabin"},
+    {"R_SP128", "Impaz's House"},
+    {"R_SP160", "Hyrule Castle Town Interiors (Jovani, Agitha, Shops, etc)"},
+    {"R_SP161", "Star Tent"},
+    {"R_SP209", "Sanctuary Basement"},
+    {"R_SP300", "Light Arrow cutscenes"},
+    {"R_SP301", "Hyrule Castle cutscenes"},
+    {"S_MV000", "Deleted"}
+};
+
 // TODO: move all of this into a context struct instead of statics galore
 
 static mods::ws::Connection connection;
 static std::string curConnectionSession;
 static RoomInfo roomInfo;
 static int slotId = -1;
+static int teamId = -1;
 static int receivedIndex = -1;
 static std::queue<nlohmann::json> jsonQueue;
 static std::queue<ReceivedItems> serverItemQueue;
@@ -59,6 +132,7 @@ static std::string seedId;
 static auto apWorldData = WorldData{};
 static bool hasCreatedContext = false;
 static bool isSaveActive = false;
+static CurrentStageInfo stageInfo;
 static int currentCommitedLoc = -1;
 
 static void clearSessionInfo() {
@@ -72,6 +146,10 @@ static void clearSessionInfo() {
         serverItemQueue.pop();
 
     hasCreatedContext = false;
+
+    currentCommitedLoc = -1;
+    slotId = -1;
+    teamId = -1;
 }
 
 // NetworkVersion, NetworkItem, and NetworkPlayer all use "class" in their json-ified fields,
@@ -148,14 +226,79 @@ void queuePacket(const T& packet, const std::string_view& cmdName) {
     queueJsonPacket(data);
 }
 
-void queueLocationScouts(const std::vector<int>& apLocationIds) {
-    const auto& tempRef = apLocationIds;
+void queueLocationScouts(const GameDataPackage& gameDataPackage) {
+    std::vector<int> locationIds;
+    locationIds.reserve(gameDataPackage.slotLocationIdToName.size());
+
+    for (const auto& key : gameDataPackage.slotLocationIdToName | std::views::keys)
+        locationIds.push_back(key);
 
     queueJsonPacket({
         {"cmd", "LocationScouts"},
-        {"locations", tempRef},
+        {"locations", locationIds},
         {"create_as_hint", false}
     });
+}
+
+static void queueSetPacket(const std::string& key, nlohmann::json value, bool reply = false) {
+    queueJsonPacket({
+        {"cmd", "Set"},
+        {"key", key},
+        {"default", value},
+        {"want_reply", reply},
+        {"operations", {
+            {
+                {"operation", "replace"},
+                {"value", value}
+            }
+        }}
+    });
+}
+
+static void queueGetPacket(const std::vector<std::string>& keys) {
+    queueJsonPacket({
+            {"cmd", "Get"},
+            {"keys", keys}
+    });
+}
+
+static void queueTrackerUpdatePacket(const std::string& updateType, const std::string& value) {
+    std::string fullKey = fmt::format("TP_{}_{}_{}", teamId, slotId, updateType);
+    queueSetPacket(fullKey, value);
+}
+
+static void queueTrackerUpdatePacket(const std::string& updateType, int value) {
+    std::string fullKey = fmt::format("TP_{}_{}_{}", teamId, slotId, updateType);
+    queueSetPacket(fullKey, value);
+}
+
+static void queueTrackerUpdatePacket(const std::string& updateType, bool value) {
+    std::string fullKey = fmt::format("TP_{}_{}_{}", teamId, slotId, updateType);
+    queueSetPacket(fullKey, value);
+}
+
+static void debugGetAllDataStorageValues() {
+    static constexpr auto updateTypes = std::to_array({
+        "Current Stage",
+        "Current Room",
+        "Current Floor",
+        "Current Layer",
+        "Diababa Defeated",
+        "Fyrus Defeated",
+        "Morpheel Defeated",
+        "Stallord Defeated",
+        "Blizzeta Defeated",
+        "Armogohma Defeated",
+        "Argorok Defeated",
+        "Zant Defeated",
+    });
+
+    std::vector<std::string> allKeys;
+    for (auto updateType : updateTypes) {
+        std::string fullKey = fmt::format("TP_{}_{}_{}", teamId, slotId, updateType);
+        allKeys.push_back(fullKey);
+    }
+    queueGetPacket(allKeys);
 }
 
 static ServerPacket getServerCommandEnumByName(const std::string& name) {
@@ -273,7 +416,7 @@ static std::string getSlotGame(int slotId) {
     return "";
 }
 
-static std::pair<std::string, std::string> getItemNameFromSlot(int slotId, int itemId) {
+static std::pair<std::string, std::string> getItemAndSlotNameFromSlot(int slotId, int itemId) {
     if (allSlotData.contains(slotId)) {
         auto& slotData = allSlotData.at(slotId);
 
@@ -287,11 +430,47 @@ static std::pair<std::string, std::string> getItemNameFromSlot(int slotId, int i
     return {"Someone", "Something"};
 }
 
+static std::string getItemNameFromSlot(int slotId, int itemId) {
+    if (allSlotData.contains(slotId)) {
+        auto& slotData = allSlotData.at(slotId);
+
+        if (allGameData.contains(slotData.slotGame)) {
+            auto& gameData = allGameData[slotData.slotGame];
+            if (gameData.slotItemIdToName.contains(itemId))
+                return gameData.slotItemIdToName[itemId];
+        }
+    }
+    return "Something";
+}
+
+static std::string getLocationNameFromSlot(int slotId, int itemId) {
+    if (allSlotData.contains(slotId)) {
+        auto& slotData = allSlotData.at(slotId);
+
+        if (allGameData.contains(slotData.slotGame)) {
+            auto& gameData = allGameData[slotData.slotGame];
+            if (gameData.slotLocationIdToName.contains(itemId))
+                return gameData.slotLocationIdToName[itemId];
+        }
+    }
+    return "Somewhere";
+}
+
 static void fillApDataOffWorldItemNames() {
     auto& temp = locationOffWorldData;
     for (const auto& [location_id, entry] : locationOffWorldData) {
-        apWorldData.offworldItemNames[location_id] = getItemNameFromSlot(entry.slotId, entry.itemId).second;
+        apWorldData.offworldItemNames[location_id] = getItemAndSlotNameFromSlot(entry.slotId, entry.itemId).second;
     }
+}
+
+static int countJsonPackets(nlohmann::json* rootPacket, const std::string& cmdType) {
+    int count = 0;
+    for (auto& archiPacket : *rootPacket) {
+        auto cmdStr = archiPacket["cmd"].get<std::string>();
+        if (cmdType.empty() || cmdStr == cmdType)
+            count++;
+    }
+    return count;
 }
 
 void parseRoomInfo(RoomInfo* info) {
@@ -315,7 +494,15 @@ void parseRoomInfo(RoomInfo* info) {
 
 void parseConnected(nlohmann::json& data) {
     auto slotData = data["slot_data"];
+    auto version = slotData["World Version"].get<std::string>();
+
+    if (version != "v0.4.0") {
+        session::reportError(fmt::format("Invalid World Version in connected slot! Version: {}", version));
+        return;
+    }
+
     slotId = data["slot"];
+    teamId = data["team"];
 
     for (const auto& [slot_id, network_slot] : data["slot_info"].items()) {
         allSlotData[std::stoi(slot_id)] = {
@@ -323,8 +510,6 @@ void parseConnected(nlohmann::json& data) {
             .slotGame = network_slot["game"],
         };
     }
-
-    auto& test = allSlotData;
 
     // create seed config data with connection info
     auto seedHash = slotData["SeedID"].get<std::string>();
@@ -343,27 +528,17 @@ void parseConnected(nlohmann::json& data) {
 }
 
 void parseDataPackage(nlohmann::json& data) {
-    mods::log::info("Data Package: {}", data.dump());
-
     // TODO: cache data package checksum in seed data folder (RoomInfo sends data package checksums so we can check there)
 
-    auto& locationToId = data["data"]["games"]["Twilight Princess"]["location_name_to_id"];
-    std::vector<int> apLocationIds;
-
-    for (const auto& [loc_name, id] : locationToId.items())
-        apLocationIds.push_back(id.get<int>());
-
     for (const auto& [game_name, gameData] : data["data"]["games"].items()) {
-        if (game_name == "Twilight Princess")
-            continue;
-
         GameDataPackage& dataPackage = allGameData[game_name];
-        for (const auto& [item_name, id] : gameData["item_name_to_id"].items()) {
+        for (const auto& [item_name, id] : gameData["item_name_to_id"].items())
             dataPackage.slotItemIdToName[id.get<int>()] = item_name;
-        }
+        for (const auto& [loc_name, id] : gameData["location_name_to_id"].items())
+            dataPackage.slotLocationIdToName[id.get<int>()] = loc_name;
     }
 
-    queueLocationScouts(apLocationIds);
+    queueLocationScouts(allGameData["Twilight Princess"]);
 }
 
 void parseLocationInfo(nlohmann::json& data) {
@@ -398,14 +573,19 @@ void parseReceivedItems(const ReceivedItems& data) {
         return;
     }
 
-    bool isSkipNotify = false; // TODO: make use of this somehow
+    bool isSkipNotify = false;
 
     for (const auto& item : data.items) {
+        // archipelago server is always player 0, negative locations denote what type of server item is being sent
+        if (item.player == 0 && item.location == -2) {
+            isSkipNotify = true;
+        }
+
         int convertedID = apItemIdToGameId[item.item - ARCHI_ITEM_OFFSET];
-        int convertedLocation = item.location - ARCHI_ITEM_OFFSET;
-        auto flags = isSkipNotify ? ITEM_GIVE_SILENT : 0;
 
         if (item.player == slotId) {
+            int convertedLocation = item.location - ARCHI_ITEM_OFFSET;
+
             // ignore items that were just sent by the client
             if (sentItemLocations.contains(convertedLocation)) {
                 sentItemLocations.erase(convertedLocation);
@@ -425,6 +605,11 @@ void parseReceivedItems(const ReceivedItems& data) {
             }
         }
 
+        if (item.flags == (int)ItemClassification::Junk) {
+            isSkipNotify = true;
+        }
+
+        auto flags = isSkipNotify ? ITEM_GIVE_SILENT : 0;
         auto result = session::svc_mng.item->give_item(session::svc_mng.mod_ctx, nullptr, convertedID, flags);
         if (result != MOD_OK) {
             mods::log::warn("Failed to give item: {}", convertedID);
@@ -434,34 +619,67 @@ void parseReceivedItems(const ReceivedItems& data) {
     setReceivedIndex(data.index);
 }
 
+void parsePrintJSON(nlohmann::json& data, bool& useFastToast) {
+    std::string totalMsg;
+
+    bool skipToast = false;
+    if (data.contains("type")) {
+        auto type = data["type"].get<std::string>();
+
+        if (type == "Tutorial")
+            return;
+
+        if (type == "Goal" || type == "Release" || type == "Collect") {
+            useFastToast = true;
+        }
+    }else {
+        skipToast = true;
+    }
+
+    for (const auto& textEntry : data["data"].get<std::vector<JSONMessagePart>>()) {
+        auto msgPart = textEntry.text;
+        if (!textEntry.type.empty()) {
+            if (textEntry.type == "player_id") {
+                msgPart = getSlotName(std::stoi(msgPart));
+            }else if (textEntry.type == "item_id") {
+                msgPart = getItemNameFromSlot(textEntry.player, std::stoi(msgPart));
+            }else if (textEntry.type == "location_id") {
+                msgPart = getLocationNameFromSlot(textEntry.player, std::stoi(msgPart));
+            }
+        }
+        totalMsg += msgPart;
+    }
+
+    mods::log::info("{}", totalMsg);
+
+    if (skipToast)
+        return;
+
+    UiToastDesc desc = UI_TOAST_DESC_INIT;
+    desc.title_rml = "Archipelago";
+    desc.body_rml = totalMsg.c_str();
+    desc.duration_ms = useFastToast ? 500 : 3000;
+    if (session::svc_mng.ui->push_toast(session::svc_mng.mod_ctx, &desc) != MOD_OK) {
+        mods::log::warn("Failed to send message as toast.");
+    }
+}
+
 void parseServerJson(nlohmann::json* data) {
     if (data->is_array()) {
+        bool useFastToast = false;
+
         for (auto archiPacket : *data) {
             auto cmdStr = archiPacket["cmd"].get<std::string>();
             mods::log::info("Got command: {}", cmdStr);
 
-            switch (auto cmd = getServerCommandEnumByName(cmdStr)) {
+            switch (getServerCommandEnumByName(cmdStr)) {
             case ServerPacket::RoomInfo: {
                 roomInfo = archiPacket.get<RoomInfo>();
                 parseRoomInfo(&roomInfo);
                 break;
             }
             case ServerPacket::PrintJSON: {
-                std::string totalMsg;
-                for (auto textEntry : archiPacket["data"]) {
-                    if (!textEntry["type"].is_null()) {
-                        auto type = textEntry["type"].get<std::string>();
-                    }
-
-                    totalMsg += textEntry["text"].get<std::string>();
-                }
-                UiToastDesc desc {
-                    .title_rml = "Archipelago",
-                    .body_rml = totalMsg.c_str(),
-                    .duration_ms = 3000
-                };
-                mods::log::info("{}", totalMsg);
-                session::svc_mng.ui->push_toast(session::svc_mng.mod_ctx, &desc);
+                parsePrintJSON(archiPacket, useFastToast);
                 break;
             }
             case ServerPacket::ReceivedItems: {
@@ -477,7 +695,8 @@ void parseServerJson(nlohmann::json* data) {
                 parseConnected(archiPacket);
                 break;
             case ServerPacket::ConnectionRefused:
-                // break;
+                // TODO: handle connection rejection
+                break;
             case ServerPacket::LocationInfo:
                 parseLocationInfo(archiPacket);
                 break;
@@ -492,7 +711,7 @@ void parseServerJson(nlohmann::json* data) {
             case ServerPacket::SetReply:
                 // break;
             default:
-                mods::log::debug("Command JSON: {}", archiPacket.dump());
+                mods::log::debug("{} JSON: {}", cmdStr, archiPacket.dump());
                 break;
             }
         }
@@ -571,12 +790,26 @@ void update() {
         hasCreatedContext = true;
     }
 
-    if (!serverItemQueue.empty() && isSaveActive) {
+    if (!isSaveActive)
+        return;
+
+    if (!serverItemQueue.empty()) {
         while (!serverItemQueue.empty()) {
             auto& receivedItems = serverItemQueue.front();
             parseReceivedItems(receivedItems);
             serverItemQueue.pop();
         }
+    }
+
+    if (stageInfo.changed) {
+        queueTrackerUpdatePacket("Current Stage", stageInfo.stageName);
+        queueTrackerUpdatePacket("Current Room", stageInfo.room);
+        queueTrackerUpdatePacket("Current Layer", stageInfo.layer);
+        queueTrackerUpdatePacket("Current Floor", stageInfo.floor);
+        stageInfo.changed = false;
+    }else if (dMapInfo_c::mNowStayFloorNo != stageInfo.floor) {
+        stageInfo.floor = (u8)dMapInfo_c::mNowStayFloorNo;
+        queueTrackerUpdatePacket("Current Floor", stageInfo.floor);
     }
 }
 
@@ -641,6 +874,56 @@ void loadItemIdsFromDb() {
     }
 }
 
+void updateCurrentStage(const char* stageName, int roomId, int layer) {
+    if (!isSaveActive)
+        return;
+
+    std::string curStage = stageName;
+    if (auto nameIt = gameStageNameToTrackerName.find(curStage); nameIt != gameStageNameToTrackerName.end()) {
+        curStage = nameIt->second;
+    }
+
+    stageInfo.stageName = curStage;
+    stageInfo.room = roomId;
+    stageInfo.layer = layer;
+
+    int saveId = getStageSaveId(stageName); // set floor to 0 only when the stage isn't a dungeon
+    if (!(saveId >= 0x10 && saveId <= 0x18)) {
+        stageInfo.floor = 0;
+    }
+
+    stageInfo.changed = true;
+}
+
+void updateTempleCleared(u16 eventBit) {
+    switch (eventBit) {
+        case FOREST_TEMPLE_CLEARED:
+            queueTrackerUpdatePacket("Diababa Defeated", true);
+            break;
+        case GORON_MINES_CLEARED:
+            queueTrackerUpdatePacket("Fyrus Defeated", true);
+            break;
+        case LAKEBED_TEMPLE_CLEARED:
+            queueTrackerUpdatePacket("Morpheel Defeated", true);
+            break;
+        case ARBITERS_GROUNDS_CLEARED:
+            queueTrackerUpdatePacket("Stallord Defeated", true);
+            break;
+        case SNOWPEAK_RUINS_CLEARED:
+            queueTrackerUpdatePacket("Blizzeta Defeated", true);
+            break;
+        case TEMPLE_OF_TIME_CLEARED:
+            queueTrackerUpdatePacket("Armogohma Defeated", true);
+            break;
+        case CITY_IN_THE_SKY_CLEARED:
+            queueTrackerUpdatePacket("Argorok Defeated", true);
+            break;
+        case PALACE_OF_TWILIGHT_CLEARED:
+            queueTrackerUpdatePacket("Zant Defeated", true);
+            break;
+    }
+}
+
 void sendLocationChecked(int locationId) {
     sentItemLocations.emplace(locationId);
 
@@ -665,7 +948,7 @@ std::pair<std::string, std::string> getCurrentLocationItemGetMessage() {
         auto& locationData = locationOffWorldData[currentCommitedLoc];
         currentCommitedLoc = -1;
 
-        return getItemNameFromSlot(locationData.slotId, locationData.itemId);
+        return getItemAndSlotNameFromSlot(locationData.slotId, locationData.itemId);
     }
     return {"Someone", "Something"};
 }

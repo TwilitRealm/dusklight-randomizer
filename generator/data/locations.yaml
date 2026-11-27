@@ -115,7 +115,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x80
-    APLocationId: -1
+    APLocationId: 540
 
 - Name: Ordon Bo Roof Rupee
   Original Item: Yellow Rupee
@@ -127,7 +127,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x8B
-    APLocationId: -1
+    APLocationId: 541
 
 - Name: Ordon Bo Window Rupee 1
   Original Item: Green Rupee
@@ -139,7 +139,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x8A
-    APLocationId: -1
+    APLocationId: 542
 
 - Name: Ordon Bo Window Rupee 2
   Original Item: Green Rupee
@@ -151,7 +151,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x86
-    APLocationId: -1
+    APLocationId: 543
 
 - Name: Ordon Hidden Rusl House Rupee
   Original Item: Orange Rupee
@@ -163,7 +163,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x88
-    APLocationId: -1
+    APLocationId: 544
 
 - Name: Ordon Rupee In Grass By Bo
   Original Item: Green Rupee
@@ -175,7 +175,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x96
-    APLocationId: -1
+    APLocationId: 545
 
 - Name: Ordon Rupee In River 1
   Original Item: Green Rupee
@@ -187,7 +187,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x95
-    APLocationId: -1
+    APLocationId: 546
 
 - Name: Ordon Rupee In River 2
   Original Item: Green Rupee
@@ -199,7 +199,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x91
-    APLocationId: -1
+    APLocationId: 547
 
 - Name: Ordon Rupee Under Bridge
   Original Item: Green Rupee
@@ -211,7 +211,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x82
-    APLocationId: -1
+    APLocationId: 548
 
 - Name: Ordon Rupee Under Tall Tree 1
   Original Item: Green Rupee
@@ -223,7 +223,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x87
-    APLocationId: -1
+    APLocationId: 549
 
 - Name: Ordon Rupee Under Tall Tree 2
   Original Item: Green Rupee
@@ -235,7 +235,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x85
-    APLocationId: -1
+    APLocationId: 550
 
 - Name: Ordon Rusl House Roof Rupee 1
   Original Item: Yellow Rupee
@@ -247,7 +247,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x84
-    APLocationId: -1
+    APLocationId: 551
 
 - Name: Ordon Rusl House Roof Rupee 2
   Original Item: Yellow Rupee
@@ -259,7 +259,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x81
-    APLocationId: -1
+    APLocationId: 552
 
 - Name: Ordon Shield House Ledge Grass Rupee
   Original Item: Purple Rupee
@@ -271,7 +271,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x94
-    APLocationId: -1
+    APLocationId: 553
 
 - Name: Ordon Tree Long Branch Rupee
   Original Item: Yellow Rupee
@@ -283,7 +283,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x97
-    APLocationId: -1
+    APLocationId: 554
 
 - Name: Ordon Tree Short Branch Rupee
   Original Item: Blue Rupee
@@ -295,7 +295,7 @@
     Freestanding Item:
       - Stage: 43
         Flag: 0x89
-    APLocationId: -1
+    APLocationId: 555
 
 - Name: Herding Goats Reward
   Original Item: Piece of Heart
@@ -542,6 +542,7 @@
       - Coro Lantern
     Event Flag: 0x0F01
 
+    APLocationId: 494
 - Name: Coro Gate Key
   Original Item: Faron Woods Coro Key
   Categories:
@@ -556,6 +557,7 @@
       Stage: 45
       Flag: 0x32
 
+    APLocationId: 493
 - Name: Coro Bottle
   Original Item: Bottle with Lantern Oil
   Categories:
@@ -579,7 +581,7 @@
     Freestanding Item:
       - Stage: 45
         Flag: 0x80
-    APLocationId: -1
+    APLocationId: 495
 
 - Name: Faron Woods Coro Boulder Rupee 2
   Original Item: Green Rupee
@@ -591,7 +593,7 @@
     Freestanding Item:
       - Stage: 45
         Flag: 0x81
-    APLocationId: -1
+    APLocationId: 496
 
 - Name: Faron Woods Coro Boulder Rupee 3
   Original Item: Blue Rupee
@@ -603,7 +605,7 @@
     Freestanding Item:
       - Stage: 45
         Flag: 0x82
-    APLocationId: -1
+    APLocationId: 497
 
 - Name: Faron Woods Coro Boulder Rupee 4
   Original Item: Yellow Rupee
@@ -615,7 +617,7 @@
     Freestanding Item:
       - Stage: 45
         Flag: 0x83
-    APLocationId: -1
+    APLocationId: 498
 
 - Name: South Faron Cave Chest
   Original Item: Yellow Rupee
@@ -1266,7 +1268,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x8D
-    APLocationId: -1
+    APLocationId: 483
 
 - Name: Kakariko Gorge Poe
   Original Item: Poe Soul
@@ -1314,7 +1316,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x8E
-    APLocationId: -1
+    APLocationId: 484
 
 - Name: Eldin Lantern Cave First Chest
   Original Item: Red Rupee
@@ -1396,7 +1398,7 @@
     Freestanding Item:
       - Stage: 46
         Flag: 0x8D
-    APLocationId: -1
+    APLocationId: 480
 
 - Name: Kakariko Village Bomb Rock Spire Heart Piece
   Original Item: Piece of Heart
@@ -1420,7 +1422,7 @@
     Freestanding Item:
       - Stage: 46
         Flag: 0x8A
-    APLocationId: -1
+    APLocationId: 487
 
 - Name: Kakariko Village Hot Spring Ledge Box Rupee
   Original Item: Yellow Rupee
@@ -1432,7 +1434,7 @@
     Freestanding Item:
       - Stage: 46
         Flag: 0x87
-    APLocationId: -1
+    APLocationId: 488
 
 - Name: Kakariko Village Spring Shortcut Box Rupee 1
   Original Item: Blue Rupee
@@ -1444,7 +1446,7 @@
     Freestanding Item:
       - Stage: 46
         Flag: 0x88
-    APLocationId: -1
+    APLocationId: 489
 
 - Name: Kakariko Village Spring Shortcut Box Rupee 2
   Original Item: Yellow Rupee
@@ -1456,7 +1458,7 @@
     Freestanding Item:
       - Stage: 46
         Flag: 0x89
-    APLocationId: -1
+    APLocationId: 490
 
 - Name: Kakariko Village Malo Mart Hawkeye
   Original Item: Hawkeye
@@ -1565,7 +1567,7 @@
     Freestanding Item:
       - Stage: 46
         Flag: 0x85
-    APLocationId: -1
+    APLocationId: 486
 
 - Name: Barnes Bomb Bag
   Original Item: Bomb Bag
@@ -1655,7 +1657,7 @@
     Name Lookup:
       - Renados Letter
     Event Flag: 0x0F80
-    APLocationId: -1
+    APLocationId: 491
 
 - Name: Ilia Memory Reward
   Original Item: Horse Call
@@ -1668,7 +1670,7 @@
     Name Lookup:
       - Ilia Memory Reward
     Event Flag: 0x5E04
-    APLocationId: -1
+    APLocationId: 482
 
 - Name: Shad Dominion Rod
   Original Item: Progressive Dominion Rod
@@ -1681,7 +1683,7 @@
     Name Lookup:
       - Shad Dominion Rod
     Event Flag: 0x6308
-    APLocationId: -1
+    APLocationId: 492
 
 - Name: Rutelas Blessing
   Original Item: Zora Armor
@@ -1744,7 +1746,7 @@
     Freestanding Item:
       - Stage: 48
         Flag: 0x8E
-    APLocationId: -1
+    APLocationId: 485
 
 - Name: Kakariko Graveyard Golden Wolf
   Original Item: Progressive Hidden Skill
@@ -1811,7 +1813,7 @@
     Freestanding Item:
       - Stage: 47
         Flag: 0x81
-    APLocationId: -1
+    APLocationId: 476
 
 - Name: Death Mountain Volcano Ledge Rupee 2
   Original Item: Yellow Rupee
@@ -1823,7 +1825,7 @@
     Freestanding Item:
       - Stage: 47
         Flag: 0x82
-    APLocationId: -1
+    APLocationId: 477
 
 - Name: Death Mountain Volcano Ledge Rupee 3
   Original Item: Yellow Rupee
@@ -1835,7 +1837,7 @@
     Freestanding Item:
       - Stage: 47
         Flag: 0x83
-    APLocationId: -1
+    APLocationId: 478
 
 - Name: Death Mountain Volcano Pipe Ledge Rock Rupee
   Original Item: Yellow Rupee
@@ -1847,7 +1849,7 @@
     Freestanding Item:
       - Stage: 47
         Flag: 0x80
-    APLocationId: -1
+    APLocationId: 479
 
 - Name: Death Mountain Trail Poe
   Original Item: Poe Soul
@@ -1936,7 +1938,7 @@
       - Stage: 56
         Flag: 0x80
     Name Lookup:
-        - Goron Springwater Rush
+      - Goron Springwater Rush
     APLocationId: 238
 
 - Name: Eldin Field Water Bomb Fish Grotto Chest
@@ -2021,7 +2023,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x8F
-    APLocationId: -1
+    APLocationId: 475
 
 - Name: Eldin Stockcave Upper Chest
   Original Item: Red Rupee
@@ -2146,7 +2148,7 @@
     Name Lookup:
       - Ilia Charm
     Event Flag: 0x2280
-    APLocationId: -1
+    APLocationId: 481
 
 # LANAYRU PROVINCE
 
@@ -2350,7 +2352,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x87
-    APLocationId: -1
+    APLocationId: 510
 
 - Name: Lanayru Field South Underwater Boulder Rupee
   Original Item: Yellow Rupee
@@ -2362,7 +2364,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x86
-    APLocationId: -1
+    APLocationId: 512
 
 - Name: Lanayru Field Tree Boulder Rupee
   Original Item: Purple Rupee
@@ -2374,7 +2376,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x88
-    APLocationId: -1
+    APLocationId: 513
 
 - Name: Lanayru Field Bridge Poe
   Original Item: Poe Soul
@@ -2496,7 +2498,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x89
-    APLocationId: -1
+    APLocationId: 509
 
 - Name: Lanayru Field South Spinner Track Boulder Rupee
   Original Item: Yellow Rupee
@@ -2508,7 +2510,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x8A
-    APLocationId: -1
+    APLocationId: 511
 
 - Name: Castle Town Warp Portal
   Original Item: Castle Town Portal
@@ -2555,7 +2557,7 @@
     Freestanding Item:
       - Stage: 57
         Flag: 0x84
-    APLocationId: -1
+    APLocationId: 522
 
 - Name: West Hyrule Field Southern Boulder Rupee
   Original Item: Yellow Rupee
@@ -2567,7 +2569,7 @@
     Freestanding Item:
       - Stage: 57
         Flag: 0x85
-    APLocationId: -1
+    APLocationId: 523
 
 - Name: West Hyrule Field Helmasaur Grotto Chest
   Original Item: Orange Rupee
@@ -2685,7 +2687,7 @@
     Name Lookup:
       - Castle Town Goron Shop Red Potion
     Event Flag: 0x6340
-    APLocationId: -1
+    APLocationId: 502
 
 - Name: Castle Town Goron Shop Lantern Oil
   Original Item: Lantern Oil Shop
@@ -2702,7 +2704,7 @@
     Name Lookup:
       - Castle Town Goron Shop Lantern Oil
     Event Flag: 0x6320
-    APLocationId: -1
+    APLocationId: 501
 
 - Name: Castle Town Goron Shop Hylian Shield
   Original Item: Hylian Shield
@@ -2719,7 +2721,7 @@
     Name Lookup:
       - Castle Town Goron Shop Hylian Shield
     Event Flag: 0x6380
-    APLocationId: -1
+    APLocationId: 500
 
 - Name: Castle Town Goron Shop Arrow Refill
   Original Item: Arrows 30
@@ -2736,7 +2738,7 @@
     Name Lookup:
       - Castle Town Goron Shop Arrow Refill
     Event Flag: 0x6310
-    APLocationId: -1
+    APLocationId: 499
 
 - Name: Castle Town Malo Mart Magic Armor
   Original Item: Magic Armor
@@ -2863,7 +2865,7 @@
     Name Lookup:
       - Telma Invoice
     Event Flag: 0x2180
-    APLocationId: -1
+    APLocationId: 517
 
 - Name: Agitha Male Beetle Reward
   Original Item: Orange Rupee
@@ -3272,7 +3274,7 @@
     Freestanding Item:
       - Stage: 57
         Flag: 0x83
-    APLocationId: -1
+    APLocationId: 516
 
 - Name: Wooden Statue
   Original Item: Wooden Statue
@@ -3285,7 +3287,7 @@
     Name Lookup:
       - Wooden Statue
     Event Flag: 0x2204
-    APLocationId: -1
+    APLocationId: 524
 
 - Name: Lake Hylia Bridge Owl Statue Chest
   Original Item: Orange Rupee
@@ -3321,7 +3323,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x8B
-    APLocationId: -1
+    APLocationId: 504
 
 - Name: Lake Hylia Bridge Vines Chest
   Original Item: Orange Rupee
@@ -3408,7 +3410,7 @@
     Freestanding Item:
       - Stage: 56
         Flag: 0x8C
-    APLocationId: -1
+    APLocationId: 503
 
 - Name: Lake Hylia Warp Portal
   Original Item: Lake Hylia Portal
@@ -3588,7 +3590,7 @@
     Chest:
       - Stage: 33
         Tbox Id: 4
-    APLocationId: 394
+    APLocationId: 410
 
 - Name: Lake Lantern Cave Twelfth Chest
   Original Item: Purple Rupee
@@ -3600,7 +3602,7 @@
     Chest:
       - Stage: 33
         Tbox Id: 11
-    APLocationId: 410
+    APLocationId: 394
 
 - Name: Lake Lantern Cave Thirteenth Chest
   Original Item: Seeds 50
@@ -3698,7 +3700,7 @@
     Freestanding Item:
       - Stage: 52
         Flag: 0x9A
-    APLocationId: -1
+    APLocationId: 505
 
 - Name: Lake Hylia Left Underwater Pillar Rupee
   Original Item: Yellow Rupee
@@ -3710,7 +3712,7 @@
     Freestanding Item:
       - Stage: 52
         Flag: 0x81
-    APLocationId: -1
+    APLocationId: 506
 
 - Name: Lake Hylia Right Underwater Boulder Rupee
   Original Item: Green Rupee
@@ -3722,7 +3724,7 @@
     Freestanding Item:
       - Stage: 52
         Flag: 0x9B
-    APLocationId: -1
+    APLocationId: 507
 
 - Name: Lake Hylia Right Underwater Pillar Rupee
   Original Item: Yellow Rupee
@@ -3734,7 +3736,7 @@
     Freestanding Item:
       - Stage: 52
         Flag: 0x80
-    APLocationId: -1
+    APLocationId: 508
 
 - Name: Lake Hylia Alcove Poe
   Original Item: Poe Soul
@@ -3975,7 +3977,7 @@
     Freestanding Item:
       - Stage: 52
         Flag: 0x8F
-    APLocationId: -1
+    APLocationId: 514
 
 - Name: Lanayru Spring Upper Underwater Boulder Rupee
   Original Item: Red Rupee
@@ -3987,7 +3989,7 @@
     Freestanding Item:
       - Stage: 52
         Flag: 0x90
-    APLocationId: -1
+    APLocationId: 515
 
 - Name: Plumm Fruit Balloon Minigame
   Original Item: Piece of Heart
@@ -4035,7 +4037,7 @@
     Freestanding Item:
       - Stage: 61
         Flag: 0x91
-    APLocationId: -1
+    APLocationId: 518
 
 - Name: Upper Zoras River East Underwater Boulder Rupee
   Original Item: Yellow Rupee
@@ -4047,7 +4049,7 @@
     Freestanding Item:
       - Stage: 61
         Flag: 0x93
-    APLocationId: -1
+    APLocationId: 519
 
 - Name: Upper Zoras River Ledge Boulder Rupee
   Original Item: Blue Rupee
@@ -4059,7 +4061,7 @@
     Freestanding Item:
       - Stage: 61
         Flag: 0x94
-    APLocationId: -1
+    APLocationId: 520
 
 - Name: Upper Zoras River West Underwater Boulder Rupee
   Original Item: Blue Rupee
@@ -4071,7 +4073,7 @@
     Freestanding Item:
       - Stage: 61
         Flag: 0x92
-    APLocationId: -1
+    APLocationId: 521
 
 - Name: Upper Zoras River Poe
   Original Item: Poe Soul
@@ -4223,7 +4225,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x96
-    APLocationId: -1
+    APLocationId: 525
 
 - Name: Zoras Domain Central Underwater Boulder Rupee
   Original Item: Red Rupee
@@ -4235,7 +4237,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x8E
-    APLocationId: -1
+    APLocationId: 526
 
 - Name: Zoras Domain North Underwater Boulder Rupee
   Original Item: Red Rupee
@@ -4247,7 +4249,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x8D
-    APLocationId: -1
+    APLocationId: 527
 
 - Name: Zoras Domain Shortcut Ledge Rupee
   Original Item: Yellow Rupee
@@ -4259,7 +4261,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x84
-    APLocationId: -1
+    APLocationId: 528
 
 - Name: Zoras Domain Shortcut Lower Boulder Rupee
   Original Item: Blue Rupee
@@ -4271,7 +4273,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x8C
-    APLocationId: -1
+    APLocationId: 529
 
 - Name: Zoras Domain Shortcut Upper Boulder Rupee
   Original Item: Green Rupee
@@ -4283,7 +4285,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x8B
-    APLocationId: -1
+    APLocationId: 530
 
 
 - Name: Zoras Domain Top Ledge Rupee
@@ -4296,7 +4298,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x83
-    APLocationId: -1
+    APLocationId: 537
 
 - Name: Zoras Domain Vine Ledge Rupee
   Original Item: Blue Rupee
@@ -4308,7 +4310,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x97
-    APLocationId: -1
+    APLocationId: 538
 
 - Name: Zoras Domain Waterfall Ledge Rupee
   Original Item: Blue Rupee
@@ -4320,7 +4322,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x95
-    APLocationId: -1
+    APLocationId: 539
 
 - Name: Zoras Domain Extinguish All Torches Chest
   Original Item: Purple Rupee
@@ -4369,7 +4371,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x8A
-    APLocationId: -1
+    APLocationId: 531
 
 - Name: Zoras Domain Throne East Underwater Rupee
   Original Item: Yellow Rupee
@@ -4381,7 +4383,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x86
-    APLocationId: -1
+    APLocationId: 532
 
 - Name: Zoras Domain Throne Northwest Underwater Rupee
   Original Item: Yellow Rupee
@@ -4393,7 +4395,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x87
-    APLocationId: -1
+    APLocationId: 533
 
 - Name: Zoras Domain Throne South Underwater Rupee
   Original Item: Yellow Rupee
@@ -4405,7 +4407,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x88
-    APLocationId: -1
+    APLocationId: 534
 
 - Name: Zoras Domain Throne West Gate Underwater Rupee
   Original Item: Blue Rupee
@@ -4417,7 +4419,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x89
-    APLocationId: -1
+    APLocationId: 535
 
 - Name: Zoras Domain Throne West Underwater Rupee
   Original Item: Yellow Rupee
@@ -4429,7 +4431,7 @@
     Freestanding Item:
       - Stage: 50
         Flag: 0x85
-    APLocationId: -1
+    APLocationId: 536
 
 # SNOWPEAK PROVINCE
 
@@ -4563,7 +4565,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x84
-    APLocationId: -1
+    APLocationId: 556
 
 - Name: Snowboarding Bridge Ledge Middle Rupee
   Original Item: Green Rupee
@@ -4575,7 +4577,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x83
-    APLocationId: -1
+    APLocationId: 557
 
 - Name: Snowboarding Bridge Ledge Upper Rupee
   Original Item: Green Rupee
@@ -4587,7 +4589,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x82
-    APLocationId: -1
+    APLocationId: 558
 
 - Name: Snowboarding Shortcut Rupee 1
   Original Item: Green Rupee
@@ -4599,7 +4601,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x88
-    APLocationId: -1
+    APLocationId: 559
 
 - Name: Snowboarding Shortcut Rupee 2
   Original Item: Green Rupee
@@ -4611,7 +4613,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x89
-    APLocationId: -1
+    APLocationId: 562
 
 - Name: Snowboarding Shortcut Rupee 3
   Original Item: Green Rupee
@@ -4623,7 +4625,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x8A
-    APLocationId: -1
+    APLocationId: 563
 
 - Name: Snowboarding Shortcut Rupee 4
   Original Item: Red Rupee
@@ -4635,7 +4637,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x8B
-    APLocationId: -1
+    APLocationId: 564
 
 - Name: Snowboarding Shortcut Rupee 5
   Original Item: Green Rupee
@@ -4647,7 +4649,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x8C
-    APLocationId: -1
+    APLocationId: 565
 
 - Name: Snowboarding Shortcut Rupee 6
   Original Item: Green Rupee
@@ -4659,7 +4661,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x8D
-    APLocationId: -1
+    APLocationId: 566
 
 - Name: Snowboarding Shortcut Rupee 7
   Original Item: Green Rupee
@@ -4671,7 +4673,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x8E
-    APLocationId: -1
+    APLocationId: 567
 
 - Name: Snowboarding Shortcut Rupee 8
   Original Item: Green Rupee
@@ -4683,7 +4685,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x8F
-    APLocationId: -1
+    APLocationId: 568
 
 - Name: Snowboarding Shortcut Rupee 9
   Original Item: Green Rupee
@@ -4695,7 +4697,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x90
-    APLocationId: -1
+    APLocationId: 569
 
 - Name: Snowboarding Shortcut Rupee 10
   Original Item: Green Rupee
@@ -4707,7 +4709,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x91
-    APLocationId: -1
+    APLocationId: 560
 
 - Name: Snowboarding Shortcut Rupee 11
   Original Item: Green Rupee
@@ -4719,7 +4721,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x92
-    APLocationId: -1
+    APLocationId: 561
 
 - Name: Snowboarding Snowy Tree Top Rupee 1
   Original Item: Blue Rupee
@@ -4731,7 +4733,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x85
-    APLocationId: -1
+    APLocationId: 570
 
 - Name: Snowboarding Snowy Tree Top Rupee 2
   Original Item: Red Rupee
@@ -4743,7 +4745,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x86
-    APLocationId: -1
+    APLocationId: 571
 
 - Name: Snowboarding Snowy Tree Top Rupee 3
   Original Item: Purple Rupee
@@ -4755,7 +4757,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x87
-    APLocationId: -1
+    APLocationId: 572
 
 - Name: Snowboarding Top Left Rupee
   Original Item: Green Rupee
@@ -4767,7 +4769,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x80
-    APLocationId: -1
+    APLocationId: 573
 
 - Name: Snowboarding Top Right Rupee
   Original Item: Green Rupee
@@ -4779,7 +4781,7 @@
     Freestanding Item:
       - Stage: 51
         Flag: 0x81
-    APLocationId: -1
+    APLocationId: 574
 
 # DESERT PROVINCE
 
@@ -4961,7 +4963,7 @@
     Poe:
       - Stage: 37
         Flag: 0x0F
-    APLocationId: 324
+    APLocationId: 326
 
 - Name: Gerudo Desert Rock Grotto Second Poe
   Original Item: Poe Soul
@@ -4973,7 +4975,7 @@
     Poe:
       - Stage: 37
         Flag: 0x10
-    APLocationId: 326
+    APLocationId: 324
 
 - Name: Gerudo Desert Rock Grotto Lantern Chest
   Original Item: Orange Rupee
@@ -5339,7 +5341,7 @@
   Metadata:
     Freestanding Item:
       - Stage: 6
-        Flag: 0x6 # Technically a tbox id
+        Flag: 0x6   # Technically a tbox id
     APLocationId: 53
 
 - Name: Forest Temple Totem Pole Chest

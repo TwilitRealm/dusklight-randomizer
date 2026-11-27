@@ -582,22 +582,22 @@
 - Name: Renados Letter
   Importance: Major
   Id: 0x80
-  APItemId: -1
+  APItemId: 134
 
 - Name: Invoice
   Importance: Major
   Id: 0x81
-  APItemId: -1
+  APItemId: 135
 
 - Name: Wooden Statue
   Importance: Major
   Id: 0x82
-  APItemId: -1
+  APItemId: 136
 
 - Name: Ilias Charm
   Importance: Major
   Id: 0x83
-  APItemId: -1
+  APItemId: 137
 
 - Name: Horse Call
   Importance: Minor

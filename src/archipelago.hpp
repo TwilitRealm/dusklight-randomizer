@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 
+#include "types.h"
 #include "mods/api.h"
 #include "nlohmann/json.hpp"
 
@@ -60,6 +61,13 @@ enum class ClientPacket {
     Get,
     Set,
     SetNotify
+};
+
+enum class ItemClassification {
+    Junk = 0,
+    Progressive = 1 << 0,
+    Useful = 1 << 1,
+    Trap = 1 << 2,
 };
 
 // AP protocol structs
@@ -125,6 +133,16 @@ struct GameData {
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GameData, item_name_to_id, location_name_to_id, data_checksum)
 
+struct JSONMessagePart {
+    std::string type;
+    std::string text;
+    std::string color;
+    int flags;
+    int player;
+    HintStatus hint_status;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(JSONMessagePart, type, text, color, flags, player, hint_status)
+
 struct ReceivedItems {
     int index;
     std::vector<NetworkItem> items;
@@ -135,6 +153,10 @@ void update();
 ModResult shutdown();
 
 void loadItemIdsFromDb();
+
+void updateCurrentStage(const char* stageName, int roomId, int layer);
+
+void updateTempleCleared(u16 eventBit);
 
 void sendLocationChecked(int locationId);
 

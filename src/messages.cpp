@@ -189,7 +189,7 @@ bool formatted_override(
         textFormatted = fmt::format(fmt::runtime(textIt->second), getAncientDocumentNum() + 1);
         break;
     case kArchipelagoItemGetMessage: {
-        bool swapOrder = language == MESSAGE_LANGUAGE_FRENCH || language == MESSAGE_LANGUAGE_GERMAN || language == MESSAGE_LANGUAGE_JAPANESE;
+        bool swapOrder = language != MESSAGE_LANGUAGE_ENGLISH && language != MESSAGE_LANGUAGE_SPANISH;
 
         auto itemText = archi::getCurrentLocationItemGetMessage();
         if (swapOrder) {

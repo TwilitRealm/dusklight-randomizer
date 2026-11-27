@@ -15,6 +15,7 @@
 #include <mods/svc/log.hpp>
 #include <mods/items.h>
 
+#include "archipelago.hpp"
 #include "Z2AudioLib/Z2Param.h"
 #include "Z2AudioLib/Z2SeqMgr.h"
 #include "Z2AudioLib/Z2SoundMgr.h"
@@ -505,6 +506,11 @@ HookAction hookPreOnEventBit(ModContext*, void* args, void*, void*) {
     default:
         break;
     }
+
+    if (session::isArchipelagoMode()) {
+        archi::updateTempleCleared(i_no);
+    }
+
     return HOOK_CONTINUE;
 }
 
@@ -762,6 +768,15 @@ HookAction hookPreSetNextStage(ModContext*, void* args, void*, void*) {
         mods::arg_ref<s8>(args, 3),
         mods::arg_ref<u32>(args, 5)
     );
+
+    if (session::isArchipelagoMode()) {
+        archi::updateCurrentStage(
+            mods::arg<char const*>(args, 0),
+            mods::arg<s8>(args, 2),
+            mods::arg<s8>(args, 3)
+        );
+    }
+
     return HOOK_CONTINUE;
 }
 

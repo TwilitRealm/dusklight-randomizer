@@ -1961,11 +1961,28 @@ ModResult buildArchipelagoTab(ModContext* ctx, UiWindowHandle, UiElementHandle l
         "Password used to connect to a password protected archipelago lobby. (optional)", 32,
         [](ModContext*, void*, UiControlValue* out_value) {
             static char buffer[32];
-            strncpy(buffer, archi::getSlotPass().c_str(), 31);
+            size_t passSize = archi::getSlotPass().size();
+
+            for (int i = 0; i < passSize; i++)
+                buffer[i] = '*';
+            buffer[passSize] = '\0';
+
             out_value->string_value = buffer;
         },
         [](ModContext* ctx, void* user_data, const UiControlValue* value) {
-            archi::setSlotPass(value->string_value);
+            std::string inputStr = value->string_value;
+            int prevSize = archi::getSlotPass().size();
+            int newSize = inputStr.size();
+            int sizeDiff = newSize - prevSize;
+
+            std::string newPass = archi::getSlotPass();
+            if (sizeDiff > 0) {
+                newPass += inputStr.substr(newSize - sizeDiff);
+            }else if (sizeDiff < 0) {
+                newPass = newPass.substr(0, prevSize + sizeDiff);
+            }
+
+            archi::setSlotPass(newPass);
         });
 
     add_button(leftPane, "Connect",

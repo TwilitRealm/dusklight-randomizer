@@ -130,6 +130,8 @@ DEFINE_HOOK(&daAlink_c::setGetItemFace, daAlink_c__setGetItemFace);
 DEFINE_HOOK(&daAlink_c::setGetSubBgm, daAlink_c__setGetSubBgm);
 DEFINE_HOOK(&daAlink_c::procCoGetItem, daAlink_c__procCoGetItem);
 DEFINE_HOOK(&daAlink_c::procCoWarpInit, daAlink_c__procCoWarpInit);
+DEFINE_HOOK(&daAlink_c::procGanonFinishInit, daAlink_c__procGanonFinishInit);
+DEFINE_HOOK(&daAlink_c::procCoDeadInit, daAlink_c__procCoDeadInit);
 
 DEFINE_HOOK_SYMBOL("b_bq_end", void(b_bq_class*), bq_end);
 
@@ -1963,6 +1965,18 @@ void hookPostProcCoWarpInit(ModContext*, void*, void*, void*) {
     }
 }
 
+void hookPostProcGanonFinishInit(ModContext*, void*, void*, void*) {
+    if (session::isArchipelagoMode()) {
+        archi::setGameComplete();
+    }
+}
+
+void hookPostProcCoDeadInit(ModContext*, void*, void*, void*) {
+    if (session::isArchipelagoMode()) {
+        archi::sendDeathLink();
+    }
+}
+
 void hookPostBqEnd(ModContext*, void* args, void* retval, void*) {
     // If the player is wolf, they will softlock after the defeat cutscene is completed.
     checkTransformFromWolf();
@@ -3644,6 +3658,8 @@ ModResult initialize() {
     ADD_HOOK_PRE(daAlink_c__procCoGetItem, hookPreProcCoGetItem);
     ADD_HOOK_PRE(daAlink_c__procCoWarpInit, hookPreProcCoWarpInit);
     ADD_HOOK_POST(daAlink_c__procCoWarpInit, hookPostProcCoWarpInit);
+    ADD_HOOK_POST(daAlink_c__procGanonFinishInit, hookPostProcGanonFinishInit);
+    ADD_HOOK_POST(daAlink_c__procCoDeadInit, hookPostProcCoDeadInit);
 
     ADD_HOOK_POST(bq_end, hookPostBqEnd);
 
@@ -3807,6 +3823,8 @@ ModResult uninstall() {
     mods::hook::uninstall<daAlink_c__setGetSubBgm>(svc_hook);
     mods::hook::uninstall<daAlink_c__procCoGetItem>(svc_hook);
     mods::hook::uninstall<daAlink_c__procCoWarpInit>(svc_hook);
+    mods::hook::uninstall<daAlink_c__procGanonFinishInit>(svc_hook);
+    mods::hook::uninstall<daAlink_c__procCoDeadInit>(svc_hook);
 
     mods::hook::uninstall<bq_end>(svc_hook);
 

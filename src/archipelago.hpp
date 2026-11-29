@@ -5,6 +5,7 @@
 
 #include "types.h"
 #include "mods/api.h"
+#include "mods/svc/config.h"
 #include "nlohmann/json.hpp"
 
 namespace randomizer::archi {
@@ -143,6 +144,16 @@ struct JSONMessagePart {
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(JSONMessagePart, type, text, color, flags, player, hint_status)
 
+struct Bounced {
+    std::vector<std::string> teams;
+    std::vector<std::string> games;
+    std::vector<std::string> slots;
+    std::vector<std::string> tags;
+    // cant make a struct member have "operator" name as it's a keyword
+    nlohmann::json data;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Bounced, teams, games, slots, tags, data)
+
 struct ReceivedItems {
     int index;
     std::vector<NetworkItem> items;
@@ -164,6 +175,10 @@ void setCurrentCommitedLocation(int locationId);
 
 std::pair<std::string, std::string> getCurrentLocationItemGetMessage();
 
+void setGameComplete();
+
+void sendDeathLink();
+
 void setServerIp(const std::string& ip);
 std::string getServerIp();
 
@@ -180,4 +195,13 @@ void setReceivedIndex(int index);
 int getReceivedIndex();
 
 void setSeedActive(bool state);
+void setIsNewSave(bool state);
+
+void setDeathLinkHandle(ConfigVarHandle handle);
+ConfigVarHandle getDeathLinkHandle();
+void setDeathLinkActive(bool state);
+bool getDeathLinkEnabled();
+void onDeathLinkChanged(ModContext* ctx, ConfigVarHandle var, const ConfigVarValue* value,
+    const ConfigVarValue* previous, void* user_data);
+
 } // randomizer::archi

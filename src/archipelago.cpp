@@ -13,6 +13,7 @@
 #include "archi/ap_settings_convert.hpp"
 #include "d/d_com_inf_game.h"
 #include "d/d_map_path_dmap.h"
+#include "d/actor/d_a_alink.h"
 #include "JSystem/JStudio/JStudio/ctb.h"
 #include "mods/svc/log.hpp"
 #include "mods/svc/websocket.hpp"
@@ -22,6 +23,8 @@
 
 namespace randomizer::archi {
 static constexpr int ARCHI_ITEM_OFFSET = 2320000;
+static constexpr int ITEM_HANDLING = ItemHandlingFlags::Self | ItemHandlingFlags::OtherWorlds |
+                                     ItemHandlingFlags::StartingInv;
 
 struct GameDataPackage {
     std::string checksum;
@@ -111,6 +114,7 @@ static const std::unordered_map<std::string, std::string> gameStageNameToTracker
 // TODO: move all of this into a context struct instead of statics galore
 
 static mods::ws::Connection connection;
+static ConfigVarHandle deathLinkHandle;
 static std::string curConnectionSession;
 static RoomInfo roomInfo;
 static int slotId = -1;
@@ -132,6 +136,8 @@ static std::string seedId;
 static auto apWorldData = WorldData{};
 static bool hasCreatedContext = false;
 static bool isSaveActive = false;
+static bool isNewSave = false;
+static bool isReceivedDeathLink = false;
 static CurrentStageInfo stageInfo;
 static int currentCommitedLoc = -1;
 
@@ -275,6 +281,57 @@ static void queueTrackerUpdatePacket(const std::string& updateType, int value) {
 static void queueTrackerUpdatePacket(const std::string& updateType, bool value) {
     std::string fullKey = fmt::format("TP_{}_{}_{}", teamId, slotId, updateType);
     queueSetPacket(fullKey, value);
+}
+
+static void queueStatusUpdatePacket(ClientStatus status) {
+    queueJsonPacket({
+            {"cmd", "StatusUpdate"},
+            {"status", status}
+    });
+}
+
+static void queueBouncePacket(nlohmann::json bounceData, const std::vector<std::string>* tags = nullptr,
+                            const std::vector<std::string>* games = nullptr,
+                            const std::vector<std::string>* slots = nullptr) {
+    nlohmann::json data = {
+        {"cmd", "Bounce"},
+    };
+    if (games && !games->empty())
+        data["games"] = *games;
+    if (slots && !slots->empty())
+        data["slots"] = *slots;
+    if (tags && !tags->empty())
+        data["tags"] = *tags;
+
+    data["data"] = bounceData;
+
+    queueJsonPacket(data);
+}
+
+static void queueDeathLinkPacket(const std::string& reason, bool formatted = true) {
+    std::string cause = formatted ? fmt::format(fmt::runtime(reason), getSlotName()) : reason;
+
+    auto timestamp = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+    nlohmann::json bouncePacket = {
+        {"time", timestamp},
+        {"cause", cause},
+        {"source", getSlotName()},
+    };
+
+    std::vector<std::string> tags = {"DeathLink"};
+    queueBouncePacket(bouncePacket, &tags);
+}
+
+static void queueConnectUpdatePacket(bool isDeathLinkEnabled) {
+    std::vector<std::string> tags;
+    if (isDeathLinkEnabled)
+        tags.emplace_back("DeathLink");
+
+    queueJsonPacket({
+            {"cmd", "ConnectUpdate"},
+            {"items_handling", ITEM_HANDLING},
+            {"tags", tags}
+    });
 }
 
 static void debugGetAllDataStorageValues() {
@@ -473,11 +530,29 @@ static int countJsonPackets(nlohmann::json* rootPacket, const std::string& cmdTy
     return count;
 }
 
-void parseRoomInfo(RoomInfo* info) {
+static void pushToast(const std::string& message, bool useFastToast = false) {
+    UiToastDesc desc = UI_TOAST_DESC_INIT;
+    desc.title_rml = "Archipelago";
+    desc.body_rml = message.c_str();
+    desc.duration_ms = useFastToast ? 500 : 3000;
+    if (session::svc_mng.ui->push_toast(session::svc_mng.mod_ctx, &desc) != MOD_OK) {
+        mods::log::warn("Failed to send message as toast.");
+    }
+}
+
+void parseRoomInfo() {
     queueJsonPacket({
         {"cmd", "GetDataPackage"},
         {"games", roomInfo.games}
     });
+
+    if (isNewSave) // only check for death link tag on new save
+        setDeathLinkActive(std::ranges::any_of(roomInfo.tags, [](std::string& tag) {return tag == "DeathLink";}));
+
+    std::vector<std::string> tags;
+    if (getDeathLinkEnabled()) {
+        tags.emplace_back("DeathLink");
+    }
 
     Connect connectPacket {
         .password = slotPass,
@@ -485,7 +560,8 @@ void parseRoomInfo(RoomInfo* info) {
         .name = slotName,
         .uuid = fmt::format("{}_{}", slotName, static_cast<int>(0xFFFF * utility::random::RandomDouble())),
         .version = {0,6,7},
-        .items_handling = ItemHandlingFlags::Self | ItemHandlingFlags::OtherWorlds | ItemHandlingFlags::StartingInv,
+        .items_handling = ITEM_HANDLING,
+        .tags = tags,
         .slot_data = true
     };
 
@@ -655,13 +731,23 @@ void parsePrintJSON(nlohmann::json& data, bool& useFastToast) {
     if (skipToast)
         return;
 
-    UiToastDesc desc = UI_TOAST_DESC_INIT;
-    desc.title_rml = "Archipelago";
-    desc.body_rml = totalMsg.c_str();
-    desc.duration_ms = useFastToast ? 500 : 3000;
-    if (session::svc_mng.ui->push_toast(session::svc_mng.mod_ctx, &desc) != MOD_OK) {
-        mods::log::warn("Failed to send message as toast.");
+    pushToast(totalMsg, useFastToast);
+}
+
+void parseBounced(nlohmann::json& data) {
+    mods::log::debug("Bounced Data: {}", data.dump());
+    auto packet = data.get<Bounced>();
+
+    if (packet.tags.empty() || !std::ranges::any_of(packet.tags, [](std::string& tag) {return tag == "DeathLink";}))
+        return;
+
+    if (packet.data["source"].get<std::string>() == getSlotName()) {
+        return;
     }
+
+    pushToast(packet.data["cause"]);
+
+    isReceivedDeathLink = true;
 }
 
 void parseServerJson(nlohmann::json* data) {
@@ -675,7 +761,7 @@ void parseServerJson(nlohmann::json* data) {
             switch (getServerCommandEnumByName(cmdStr)) {
             case ServerPacket::RoomInfo: {
                 roomInfo = archiPacket.get<RoomInfo>();
-                parseRoomInfo(&roomInfo);
+                parseRoomInfo();
                 break;
             }
             case ServerPacket::PrintJSON: {
@@ -703,7 +789,8 @@ void parseServerJson(nlohmann::json* data) {
             case ServerPacket::RoomUpdate:
                 // break;
             case ServerPacket::Bounced:
-                // break;
+                parseBounced(archiPacket);
+                break;
             case ServerPacket::InvalidPacket:
                 // break;
             case ServerPacket::Retrieved:
@@ -716,6 +803,38 @@ void parseServerJson(nlohmann::json* data) {
             }
         }
     }
+}
+
+bool tryKillPlayer() {
+    if (!getDeathLinkEnabled() || !isReceivedDeathLink)
+        return false;
+
+    auto linkActor = daAlink_getAlinkActorClass();
+
+    if (!linkActor)
+        return false;
+
+    switch (linkActor->mProcID) {
+    case daAlink_c::PROC_WAIT:
+    case daAlink_c::PROC_TIRED_WAIT:
+    case daAlink_c::PROC_MOVE:
+    case daAlink_c::PROC_WOLF_WAIT:
+    case daAlink_c::PROC_WOLF_TIRED_WAIT:
+    case daAlink_c::PROC_WOLF_MOVE:
+    case daAlink_c::PROC_ATN_MOVE:
+    case daAlink_c::PROC_WOLF_ATN_AC_MOVE: {
+        // Check if link is currently in a cutscene or currently in a message-based event.
+        if (linkActor->checkEventRun() || linkActor->mMsgFlow.mEventId != 0)
+            break;
+
+        dComIfGs_setLife(0);
+        return true;
+    }
+    default:
+        break;
+    }
+
+    return false;
 }
 
 ModResult init() {
@@ -799,6 +918,7 @@ void update() {
             parseReceivedItems(receivedItems);
             serverItemQueue.pop();
         }
+        return; // end update early to prevent same frame death links (could cause issues)
     }
 
     if (stageInfo.changed) {
@@ -811,6 +931,8 @@ void update() {
         stageInfo.floor = (u8)dMapInfo_c::mNowStayFloorNo;
         queueTrackerUpdatePacket("Current Floor", stageInfo.floor);
     }
+
+    tryKillPlayer();
 }
 
 ModResult shutdown() {
@@ -953,6 +1075,34 @@ std::pair<std::string, std::string> getCurrentLocationItemGetMessage() {
     return {"Someone", "Something"};
 }
 
+void setGameComplete() {
+    queueStatusUpdatePacket(ClientStatus::CLIENT_GOAL);
+}
+
+void sendDeathLink() {
+    static auto deathMessages = std::to_array<std::string>({
+        "{} couldn't become a wolf in time.",
+        "{} ran out of hearts.",
+        "{} used the spinner too much.",
+        "{} got smushed while using the Dominion Rod.",
+        "{} used both Clawshots at the same time.",
+        "{} blew themselves up.",
+        "{} froze to death in Snowpeak.",
+        "{} lost the game.",
+        "{} became a twilight spirit.",
+        "{} got defeated by Ganondorf's forces."
+    });
+
+    if (!getDeathLinkEnabled())
+        return;
+
+    if (isReceivedDeathLink) {
+        isReceivedDeathLink = false;
+    }else {
+        queueDeathLinkPacket(deathMessages[utility::random::Random(0, deathMessages.size())]);
+    }
+}
+
 void setServerIp(const std::string& ip) { serverIp = ip; }
 std::string getServerIp() { return serverIp; }
 
@@ -971,5 +1121,31 @@ void setReceivedIndex(int index) {
 int getReceivedIndex() { return receivedIndex; }
 
 void setSeedActive(bool state) { isSaveActive = state; }
+void setIsNewSave(bool state) { isNewSave = state; }
+
+void setDeathLinkHandle(ConfigVarHandle handle) {
+    deathLinkHandle = handle;
+}
+
+ConfigVarHandle getDeathLinkHandle() {
+    return deathLinkHandle;
+}
+
+void setDeathLinkActive(bool state) {
+    session::setConfigVar(deathLinkHandle, state);
+}
+
+bool getDeathLinkEnabled() {
+    return session::getBoolConfigVar(deathLinkHandle);
+}
+
+void onDeathLinkChanged(ModContext* ctx, ConfigVarHandle var, const ConfigVarValue* value,
+    const ConfigVarValue* previous, void* user_data) {
+    if (!session::isArchipelagoMode())
+        return;
+
+    if (previous->bool_value != value->bool_value)
+        queueConnectUpdatePacket(value->bool_value);
+}
 
 } // randomizer::archi

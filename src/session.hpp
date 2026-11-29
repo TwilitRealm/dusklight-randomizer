@@ -58,4 +58,11 @@ void registerStageEdits();
 
 void reportError(const std::string_view& msg);
 
+void setConfigVar(ConfigVarHandle handle, bool value);
+void setConfigVar(ConfigVarHandle handle, int value);
+void setConfigVar(ConfigVarHandle handle, const char* value);
+
+bool getBoolConfigVar(ConfigVarHandle handle);
+int64_t getIntConfigVar(ConfigVarHandle handle);
+
 }

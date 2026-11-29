@@ -536,6 +536,21 @@ void reportError(const std::string_view& msg) {
     svc_mng.host->fail(svc_mng.mod_ctx, MOD_ERROR, msg.data());
 }
 
+void setConfigVar(ConfigVarHandle handle, bool value) { svc_mng.config->set_bool(svc_mng.mod_ctx, handle, value); }
+void setConfigVar(ConfigVarHandle handle, int value) { svc_mng.config->set_int(svc_mng.mod_ctx, handle, value); }
+void setConfigVar(ConfigVarHandle handle, const char* value) { svc_mng.config->set_string(svc_mng.mod_ctx, handle, value); }
+
+bool getBoolConfigVar(ConfigVarHandle handle) {
+    bool value = false;
+    svc_mng.config->get_bool(svc_mng.mod_ctx, handle, &value);
+    return value;
+}
+int64_t getIntConfigVar(ConfigVarHandle handle) {
+    int64_t value = 0;
+    svc_mng.config->get_int(svc_mng.mod_ctx, handle, &value);
+    return value;
+}
+
 ModResult onNewRandoSave(void*, ModError*) {
     const std::string hash = g_pending_seed_hash;
     if (hash.empty())
@@ -567,6 +582,8 @@ ModResult onNewArchiSave(void*, ModError*) {
     deactivateSeed();
     if (!activateSeed(hash.c_str(), true))
         return MOD_ERROR;
+
+    archi::setIsNewSave(true);
 
     svc_mng.save->set_blob(svc_mng.mod_ctx, kArchiServerBlobName, ip.data(), ip.size());
     svc_mng.save->set_blob(svc_mng.mod_ctx, kArchiPassBlobName, pass.data(), pass.size());
@@ -665,6 +682,39 @@ void preLoadRandomizerData() {
         archi::loadItemIdsFromDb();
 }
 
+ConfigVarHandle registerConfigVar(const char* name, int defaultValue) {
+    ConfigVarDesc desc = CONFIG_VAR_DESC_INIT;
+    desc.name = name;
+    desc.type = CONFIG_VAR_INT;
+    desc.default_int = defaultValue;
+
+    ConfigVarHandle outHandle;
+    svc_mng.config->register_var(svc_mng.mod_ctx, &desc, &outHandle);
+    return outHandle;
+}
+
+ConfigVarHandle registerConfigVar(const char* name, bool defaultValue) {
+    ConfigVarDesc desc = CONFIG_VAR_DESC_INIT;
+    desc.name = name;
+    desc.type = CONFIG_VAR_BOOL;
+    desc.default_bool = defaultValue;
+
+    ConfigVarHandle outHandle;
+    svc_mng.config->register_var(svc_mng.mod_ctx, &desc, &outHandle);
+    return outHandle;
+}
+
+ConfigVarHandle registerConfigVar(const char* name, const char* defaultValue) {
+    ConfigVarDesc desc = CONFIG_VAR_DESC_INIT;
+    desc.name = name;
+    desc.type = CONFIG_VAR_STRING;
+    desc.default_string = defaultValue;
+
+    ConfigVarHandle outHandle;
+    svc_mng.config->register_var(svc_mng.mod_ctx, &desc, &outHandle);
+    return outHandle;
+}
+
 TextureReplacementHandle logoTexHandle{};
 
 ModResult onGameModeActivated(void*, ModError* error) {
@@ -737,6 +787,8 @@ void shutdown() {
     ui::shutdown();
     svc_mng.save->unobserve_saves(mod_ctx, s_save_observer);
     svc_mng.texture->unregister(mod_ctx, logoTexHandle);
+
+    svc_mng.config->unregister_var(svc_mng.mod_ctx, archi::getDeathLinkHandle());
 }
 
 ModResult connect() {
@@ -791,6 +843,10 @@ ModResult initialize(const ServiceManager& services) {
         return result;
     }
 
+    archi::setDeathLinkHandle(registerConfigVar("deathlink", false));
+    svc_mng.config->subscribe(svc_mng.mod_ctx, archi::getDeathLinkHandle(),
+                            archi::onDeathLinkChanged, nullptr, nullptr);
+
     const GameModeDesc archiModeDesc = {
         .struct_size = sizeof(GameModeDesc),
         .game_mode_id = "archipelago",
@@ -811,11 +867,32 @@ ModResult initialize(const ServiceManager& services) {
 
     UiModsPanelDesc panelDesc = UI_MODS_PANEL_DESC_INIT;
     panelDesc.build = [](ModContext* ctx, UiElementHandle pane, void*, ModError*) -> ModResult {
-        return svc_ui->pane_add_text(ctx, pane,
+        ModResult result = svc_ui->pane_add_text(ctx, pane,
             "To play, select \"Randomizer\" from the Dusklight menu, then create a new save.",
             nullptr);
+        if (result != MOD_OK) {
+            return result;
+        }
+
+        svc_ui->pane_add_section(ctx, pane, "Archipelago Config");
+
+        UiControlDesc desc = UI_CONTROL_DESC_INIT;
+        desc.kind = UI_CONTROL_TOGGLE;
+        desc.binding = UI_BINDING_CONFIG_VAR;
+        desc.label = "Enable DeathLink";
+        desc.help_rml = "Toggles Death Link in all Archipelago sessions.";
+        desc.config_var = archi::getDeathLinkHandle();
+        result = svc_ui->pane_add_control(ctx, pane, &desc, nullptr);
+        if (result != MOD_OK) {
+            return result;
+        }
+
+        return MOD_OK;
     };
     result = svc_ui->register_mods_panel(mod_ctx, &panelDesc);
+    if (result != MOD_OK) {
+        return result;
+    }
 
     result = svc_mng.overlay->add_file(svc_mng.mod_ctx, "/res/Object/ArchiItem.arc", "res/Object/ArchiItem.arc", &archiModelHandle);
 

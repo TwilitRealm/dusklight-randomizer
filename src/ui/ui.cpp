@@ -9,6 +9,8 @@
 
 #include <thread>
 
+#include "ui_popup_thread.hpp"
+
 namespace randomizer::ui {
 UiStyleHandle styleHandle{};
 static std::atomic uiRunning = false;
@@ -18,7 +20,7 @@ static std::thread progressBarUpdateThread;
 // Otherwise, it looks choppy at higher frame rates
 void update_seed_gen_progress_bar() {
     while (uiRunning.load(std::memory_order_relaxed)) {
-        UpdateProgressBar();
+        impl::UpdateProgressBar();
         std::this_thread::sleep_for(std::chrono::milliseconds(16));
     }
 }
@@ -48,7 +50,7 @@ ModResult initialize() {
 }
 
 void update() {
-    UpdateSeedGenerationDialog();
+    impl::UpdatePopupThreadDialog();
 }
 
 ModResult shutdown() {

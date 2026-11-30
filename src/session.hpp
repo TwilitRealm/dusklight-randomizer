@@ -18,6 +18,7 @@
 
 #include "mods/svc/overlay.h"
 #include "mods/svc/websocket.h"
+#include "ui/ui_popup_thread.hpp"
 
 namespace randomizer::session {
 struct ServiceManager {
@@ -47,7 +48,7 @@ extern bool g_seedActivated;
 bool isArchipelagoMode();
 
 ModResult initialize(const ServiceManager& services);
-ModResult connect();
+ModResult setupArchi(ui::OnPopupCloseFunc onClose);
 
 void update();
 void shutdown();
@@ -56,7 +57,7 @@ void deactivateSeed();
 void setupRandomizerFile();
 void registerStageEdits();
 
-void reportError(const std::string_view& msg);
+void reportError(const std::string_view& msg, bool unloadMod = false);
 
 void setConfigVar(ConfigVarHandle handle, bool value);
 void setConfigVar(ConfigVarHandle handle, int value);
@@ -65,4 +66,5 @@ void setConfigVar(ConfigVarHandle handle, const char* value);
 bool getBoolConfigVar(ConfigVarHandle handle);
 int64_t getIntConfigVar(ConfigVarHandle handle);
 
+void pushToast(const char* title, const std::string& message, bool useFastToast);
 }

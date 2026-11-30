@@ -624,6 +624,9 @@ bool isLocationMetadataObtained(const YAML::Node& locationMeta, const std::strin
         auto stageId = getStageSaveId(twilitInsectNode[0]["Stage"].as<u8>());
         return dComIfGs_isStageTbox(stageId, flag);
     }
+
+    mods::log::warn("Unknown Location Metadata: {}", locationName);
+
     return false;
 }
 
@@ -903,12 +906,12 @@ inline void offSaveTbox(int i_stageNo, int i_no) {
     g_dComIfG_gameInfo.info.getSavedata().getSave(i_stageNo).getBit().offTbox(i_no);
 }
 
-inline void onSaveItem(int i_no) {
-    g_dComIfG_gameInfo.info.getMemory().getBit().onItem(i_no);
+inline void onSaveItem(int i_stageNo, int i_no) {
+    g_dComIfG_gameInfo.info.getSavedata().getSave(i_stageNo).getBit().onItem(i_no);
 }
 
-inline void offSaveItem(int i_no) {
-    g_dComIfG_gameInfo.info.getMemory().getBit().offItem(i_no);
+inline void offSaveItem(int i_stageNo, int i_no) {
+    g_dComIfG_gameInfo.info.getSavedata().getSave(i_stageNo).getBit().offItem(i_no);
 }
 
 inline void offItem(int i_no, int i_roomNo) {
@@ -951,14 +954,13 @@ void save_onStageItem(int i_stageNo, int i_no) {
     if (dComIfGp_getStageStagInfo() && i_stageNo == dStage_stagInfo_GetSaveTbl(dComIfGp_getStageStagInfo())) {
         dComIfGs_onItem(i_no, -1);
     } else {
-        onSaveItem(i_no);
+        onSaveItem(i_stageNo, i_no - dSv_info_c::MEMORY_ITEM);
     }
 }
 void save_offStageItem(int i_stageNo, int i_no) {
     if (dComIfGp_getStageStagInfo() && i_stageNo == dStage_stagInfo_GetSaveTbl(dComIfGp_getStageStagInfo())) {
-        // Need to subtract 0x80 (MEMORY_ITEM constant in d_save.cpp) because the above function does it
-        offItem(i_stageNo, i_no - 0x80);
+        offItem(i_no, -1);
     } else {
-        offSaveItem(i_no);
+        offSaveItem(i_stageNo, i_no - dSv_info_c::MEMORY_ITEM);
     }
 }

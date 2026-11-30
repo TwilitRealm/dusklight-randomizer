@@ -532,8 +532,14 @@ void registerStageEdits() {
     }
 }
 
-void reportError(const std::string_view& msg) {
-    svc_mng.host->fail(svc_mng.mod_ctx, MOD_ERROR, msg.data());
+void reportError(const std::string_view& msg, bool unloadMod) {
+    if (!msg.empty())
+        pushToast("Archipelago", msg.data(), false);
+
+    if (unloadMod)
+        svc_mng.host->fail(svc_mng.mod_ctx, MOD_ERROR, msg.data());
+    else
+        JUTGamePad::C3ButtonReset::sResetSwitchPushing = true;
 }
 
 void setConfigVar(ConfigVarHandle handle, bool value) { svc_mng.config->set_bool(svc_mng.mod_ctx, handle, value); }
@@ -549,6 +555,16 @@ int64_t getIntConfigVar(ConfigVarHandle handle) {
     int64_t value = 0;
     svc_mng.config->get_int(svc_mng.mod_ctx, handle, &value);
     return value;
+}
+
+void pushToast(const char* title, const std::string& message, bool useFastToast) {
+    UiToastDesc desc = UI_TOAST_DESC_INIT;
+    desc.title_rml = title;
+    desc.body_rml = message.c_str();
+    desc.duration_ms = useFastToast ? 500 : 3000;
+    if (svc_mng.ui->push_toast(svc_mng.mod_ctx, &desc) != MOD_OK) {
+        mods::log::warn("Failed to send message as toast.");
+    }
 }
 
 ModResult onNewRandoSave(void*, ModError*) {
@@ -638,8 +654,13 @@ ModResult onArchiSaveLoaded(void*, ModError*) {
         archi::setReceivedIndex(receivedIdx);
     }
 
-    // TODO: init is called here when a save is loaded, which means if a connection isn't successful, the Gamemode will error out and close
-    if (auto result = archi::init(); result != MOD_OK) {
+    auto onClose = [](ui::PopopState state) {
+        if (state == ui::PopopState::Error) {
+            reportError("Session unable to be started.\nReturning to title screen.");
+        }
+    };
+
+    if (auto result = archi::init(onClose, true); result != MOD_OK) {
         mods::log::error("Saved archipelago data is invalid, unable to load save.");
         return result;
     }
@@ -791,8 +812,8 @@ void shutdown() {
     svc_mng.config->unregister_var(svc_mng.mod_ctx, archi::getDeathLinkHandle());
 }
 
-ModResult connect() {
-    ModResult result = archi::init();
+ModResult setupArchi(ui::OnPopupCloseFunc onClose) {
+    ModResult result = archi::init(onClose);
     if (result != MOD_OK) {
         mods::log::error("failed to initialize archipelago");
         return MOD_ERROR;

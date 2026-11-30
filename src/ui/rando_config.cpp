@@ -96,6 +96,8 @@ UiMenuTabHandle g_menu_tab{};
 
 FileSelectGateWindowCtx g_file_select_window_ctx{};
 
+bool isConnectingToArchi = false;
+
 std::vector<std::string> get_compatible_seed_hashes() {
     const std::filesystem::path seedDir = paths::GetRandomizerSeedsPath();
     std::filesystem::create_directories(seedDir);
@@ -1987,14 +1989,23 @@ ModResult buildArchipelagoTab(ModContext* ctx, UiWindowHandle, UiElementHandle l
 
     add_button(leftPane, "Connect",
         "Connect to Archipelago lobby using provided IP, port, username, and (optionally) password.",
-        [](ModContext* ctx, void* user_data) {
-            if (session::connect() == MOD_OK) {
-                // set flag to move to name screen after window close
-                *g_dialogSelectModeState = GAME_MODE_STATE_PROCEED;
-                session::svc_mng.ui->window_close(session::svc_mng.mod_ctx,
-                    *static_cast<UiWindowHandle*>(user_data));
-                mDoAud_seStartMenu(Z2SE_SY_NEW_FILE);
-            }
+            [](ModContext* ctx, void* user_data) {
+                isConnectingToArchi = true;
+                OnPopupCloseFunc onClosePopup = [](PopopState state) {
+                    isConnectingToArchi = false;
+                    if (state == PopopState::Finished) {
+                        // set flag to move to name screen after window close
+                        *g_dialogSelectModeState = GAME_MODE_STATE_PROCEED;
+                        mDoAud_seStartMenu(Z2SE_SY_NEW_FILE);
+                    }else {
+                        *g_dialogSelectModeState = GAME_MODE_STATE_RETURN;
+                    }
+                };
+
+                if (session::setupArchi(onClosePopup) == MOD_OK) {
+                    session::svc_mng.ui->window_close(session::svc_mng.mod_ctx,
+                        *static_cast<UiWindowHandle*>(user_data));
+                }
         }, nullptr, &g_file_select_window_ctx.window_handle);
 
     return MOD_OK;
@@ -2013,7 +2024,7 @@ ModResult buildArchipelagoGateMenu() {
     desc.tabs = tabs;
     desc.tab_count = std::size(tabs);
     desc.on_closed = [](ModContext*, UiWindowHandle, void* userdata) {
-        if (*g_dialogSelectModeState == GAME_MODE_STATE_PENDING) {
+        if (!isConnectingToArchi && *g_dialogSelectModeState == GAME_MODE_STATE_PENDING) {
             *g_dialogSelectModeState = GAME_MODE_STATE_RETURN;
         }
     };

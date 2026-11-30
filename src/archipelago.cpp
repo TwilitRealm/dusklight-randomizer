@@ -20,6 +20,7 @@
 
 #include "nlohmann/json.hpp"
 #include "ui/rando_seed_generation.hpp"
+#include "ui/ui_popup_thread.hpp"
 
 namespace randomizer::archi {
 static constexpr int ARCHI_ITEM_OFFSET = 2320000;
@@ -111,11 +112,21 @@ static const std::unordered_map<std::string, std::string> gameStageNameToTracker
     {"S_MV000", "Deleted"}
 };
 
+enum class ConnectionStatus {
+    Disconnected,
+    Connecting,
+    Connected,
+    Reconnected,
+    Refused,
+    Failed
+};
+
 // TODO: move all of this into a context struct instead of statics galore
 
 static mods::ws::Connection connection;
 static ConfigVarHandle deathLinkHandle;
 static std::string curConnectionSession;
+static std::string refuseReason;
 static RoomInfo roomInfo;
 static int slotId = -1;
 static int teamId = -1;
@@ -134,6 +145,7 @@ static std::string slotName = "CraftyTP";
 static std::string slotPass;
 static std::string seedId;
 static auto apWorldData = WorldData{};
+static std::atomic<ConnectionStatus> connectionStatus;
 static bool hasCreatedContext = false;
 static bool isSaveActive = false;
 static bool isNewSave = false;
@@ -151,7 +163,10 @@ static void clearSessionInfo() {
     while (!serverItemQueue.empty())
         serverItemQueue.pop();
 
+    curConnectionSession.clear();
+    refuseReason.clear();
     hasCreatedContext = false;
+    connectionStatus = ConnectionStatus::Disconnected;
 
     currentCommitedLoc = -1;
     slotId = -1;
@@ -531,20 +546,16 @@ static int countJsonPackets(nlohmann::json* rootPacket, const std::string& cmdTy
 }
 
 static void pushToast(const std::string& message, bool useFastToast = false) {
-    UiToastDesc desc = UI_TOAST_DESC_INIT;
-    desc.title_rml = "Archipelago";
-    desc.body_rml = message.c_str();
-    desc.duration_ms = useFastToast ? 500 : 3000;
-    if (session::svc_mng.ui->push_toast(session::svc_mng.mod_ctx, &desc) != MOD_OK) {
-        mods::log::warn("Failed to send message as toast.");
-    }
+    session::pushToast("Archipelago", message, useFastToast);
 }
 
 void parseRoomInfo() {
-    queueJsonPacket({
-        {"cmd", "GetDataPackage"},
-        {"games", roomInfo.games}
-    });
+    if (connectionStatus != ConnectionStatus::Reconnected) {
+        queueJsonPacket({
+            {"cmd", "GetDataPackage"},
+            {"games", roomInfo.games}
+        });
+    }
 
     if (isNewSave) // only check for death link tag on new save
         setDeathLinkActive(std::ranges::any_of(roomInfo.tags, [](std::string& tag) {return tag == "DeathLink";}));
@@ -569,6 +580,10 @@ void parseRoomInfo() {
 }
 
 void parseConnected(nlohmann::json& data) {
+    if (connectionStatus == ConnectionStatus::Reconnected) // skip connected parsing if reconnecting to a lobby
+        return;
+    connectionStatus = ConnectionStatus::Connected;
+
     auto slotData = data["slot_data"];
     auto version = slotData["World Version"].get<std::string>();
 
@@ -601,6 +616,20 @@ void parseConnected(nlohmann::json& data) {
     }else {
         hasCreatedContext = true;
     }
+}
+
+void parseConnectionRefused(nlohmann::json& data) {
+    std::string errorString;
+    int idx = 0;
+    for (const auto& errorStr : data["errors"].get<std::vector<std::string>>()) {
+        if (idx++ > 0) {
+            errorString += ", ";
+        }
+        errorString += errorStr;
+    }
+
+    refuseReason = fmt::format("Failed to connect to Archipelago. Reason(s): {}", errorString);
+    connectionStatus = ConnectionStatus::Refused;
 }
 
 void parseDataPackage(nlohmann::json& data) {
@@ -782,6 +811,7 @@ void parseServerJson(nlohmann::json* data) {
                 break;
             case ServerPacket::ConnectionRefused:
                 // TODO: handle connection rejection
+                parseConnectionRefused(archiPacket);
                 break;
             case ServerPacket::LocationInfo:
                 parseLocationInfo(archiPacket);
@@ -837,7 +867,7 @@ bool tryKillPlayer() {
     return false;
 }
 
-ModResult init() {
+ModResult connect() {
     std::string url;
 
     // this isn't the best solution but it'll work for now
@@ -870,6 +900,97 @@ ModResult init() {
     return connection.result();
 }
 
+void connectToArchipelagoThread() {
+    connectionStatus = ConnectionStatus::Connecting;
+
+    if (connect() != MOD_OK) {
+        ui::SetPopupStatus(ui::PopopState::Error);
+        ui::UpdatePopupStatusMsg("Failed to connect to Archipelago Server.");
+        return;
+    }
+
+    ui::UpdatePopupStatusMsg("Waiting for Room connection.");
+
+    while (connectionStatus != ConnectionStatus::Connected) {
+        if (connectionStatus == ConnectionStatus::Refused) {
+            ui::SetPopupStatus(ui::PopopState::Error);
+            ui::UpdatePopupStatusMsg(refuseReason);
+            clearSessionInfo();
+            return;
+        }
+        if (connectionStatus == ConnectionStatus::Disconnected) {
+            ui::SetPopupStatus(ui::PopopState::Error);
+            ui::UpdatePopupStatusMsg("Websocket closed before connection was established. IP Address is most likely invalid.");
+            return;
+        }
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+
+    ui::UpdatePopupStatusMsg("Connected. Gathering slot info.");
+
+    auto* test1 = &allGameData;
+    auto* test2 = &apWorldData;
+    auto* test3 = &connectionStatus;
+
+    while (allGameData.empty() || apWorldData.itemPlacements.empty()) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+
+    if (!hasCreatedContext) {
+        // we should have all the info needed by this point to fill out apWorldData.offworldItemNames
+        fillApDataOffWorldItemNames();
+
+        ui::UpdatePopupStatusMsg("Generating Seed...");
+        ui::StartSeedGeneration(Type::AP, apWorldData); // generate seed data on this thread instead of creating a new popup
+
+        hasCreatedContext = true;
+    }
+
+    ui::UpdatePopupStatusMsg("Connected!");
+    ui::SetPopupStatus(ui::PopopState::Finished);
+}
+
+ModResult init(ui::OnPopupCloseFunc onClose, bool autoClose) {
+    if (connectionStatus == ConnectionStatus::Connected)
+        return MOD_OK;
+
+    ui::CreateThreadedPopup(ui::PopupThreadDesc{
+        .title = "Connecting to Archipelago",
+        .body = "Establishing Websocket...",
+        .icon = "verifying",
+        .closeOnFinish = autoClose,
+        .onClose = onClose,
+    }, connectToArchipelagoThread);
+
+    return MOD_OK;
+}
+
+void attemptReconnect() {
+    int attempts = 0;
+    static constexpr int MAX_ATTEMPTS = 10;
+
+    pushToast("Lost connection to Archipelago,\nattempting to reconnect.");
+
+    while (attempts < MAX_ATTEMPTS) {
+        mods::log::debug("Attempting reconnect #{}.", attempts);
+        curConnectionSession = "";
+
+        if (connect() == MOD_OK)
+            break;
+
+        attempts++;
+    }
+
+    if (attempts == MAX_ATTEMPTS) {
+        session::reportError("Archipelago connection terminated. Returning to main menu.");
+    }else {
+        mods::log::debug("Reconnection Successful.");
+        pushToast("Reconnected to Archipelago.");
+        connectionStatus = ConnectionStatus::Reconnected;
+    }
+}
+
 void update() {
     if (!jsonQueue.empty()) {
         nlohmann::json rootSendJson = nlohmann::json::array();
@@ -895,18 +1016,12 @@ void update() {
             parseServerJson(&json);
         } else if (event.type == WEBSOCKET_EVENT_CLOSED) {
             mods::log::info("Websocket closed!");
-            hasCreatedContext = false;
-            // TODO: attempt to handle a reconnection
-            session::reportError("Archipelago connection terminated. Returning to main menu.");
+
+            if (connectionStatus == ConnectionStatus::Reconnected || connectionStatus == ConnectionStatus::Connected)
+                attemptReconnect();
+            else
+                clearSessionInfo();
         }
-    }
-
-    if (!hasCreatedContext && !apWorldData.itemPlacements.empty()) {
-        // we should have all the info needed by this point to fill out apWorldData.offworldItemNames
-        fillApDataOffWorldItemNames();
-
-        ui::GenerateRandomizerSeed(Type::AP, apWorldData);
-        hasCreatedContext = true;
     }
 
     if (!isSaveActive)

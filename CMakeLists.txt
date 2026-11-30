@@ -118,6 +118,7 @@ set(RANDOMIZER_SOURCES
         src/ui/rando_config.cpp
         src/ui/ui.cpp
         src/ui/tracker.cpp
+        src/ui/ui_popup_thread.cpp
         src/archi/ap_settings_convert.cpp
 )
 

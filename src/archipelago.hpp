@@ -7,6 +7,7 @@
 #include "mods/api.h"
 #include "mods/svc/config.h"
 #include "nlohmann/json.hpp"
+#include "ui/ui_popup_thread.hpp"
 
 namespace randomizer::archi {
 
@@ -159,7 +160,7 @@ struct ReceivedItems {
     std::vector<NetworkItem> items;
 };
 
-ModResult init();
+ModResult init(ui::OnPopupCloseFunc onClose = nullptr, bool autoClose = false);
 void update();
 ModResult shutdown();
 

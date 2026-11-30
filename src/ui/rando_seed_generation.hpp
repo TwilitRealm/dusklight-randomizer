@@ -8,11 +8,8 @@
 
 namespace randomizer::ui {
 
+void StartSeedGeneration(Type type, archi::WorldData apData);
+
 void GenerateRandomizerSeed(Type type = Type::DEFAULT, const archi::WorldData& apData = archi::WorldData{});
-void UpdateProgressBar();
-void UpdateSeedGenerationDialog();
-void UpdateSeedGenProgressValue(float progress);
-void UpdateGenerationStatusMsg(const std::string& str);
-std::string ReadGenerationStatusMsg();
 
 }

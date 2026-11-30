@@ -29,6 +29,7 @@
 #include "d/d_meter2_info.h"
 #include "d/d_msg_class.h"
 #include "m_Do/m_Do_audio.h"
+#include "ui/ui_popup_thread.hpp"
 
 namespace {
 
@@ -1933,7 +1934,7 @@ bool GenerateAndWriteSeed(randomizer::Type type, const randomizer::archi::WorldD
 
     auto generationResult = r.Generate();
     if (generationResult.has_value()) {
-        randomizer::ui::UpdateGenerationStatusMsg(
+        randomizer::ui::UpdatePopupStatusMsg(
             fmt::format("Failed to generate seed. Reason:\n{}", generationResult.value()));
         DeleteFailedGenerationFiles(r);
         return false;
@@ -1944,7 +1945,7 @@ bool GenerateAndWriteSeed(randomizer::Type type, const randomizer::archi::WorldD
     try {
         randoData = WriteSeedData(world);
     } catch (const std::runtime_error& e) {
-        randomizer::ui::UpdateGenerationStatusMsg(
+        randomizer::ui::UpdatePopupStatusMsg(
             fmt::format("Failed to write seed data. Reason:\n{}", e.what()));
         DeleteFailedGenerationFiles(r);
         return false;
@@ -1953,13 +1954,13 @@ bool GenerateAndWriteSeed(randomizer::Type type, const randomizer::archi::WorldD
     randoData.mHash = r.GetConfig().GetHash();
     auto writeToFileResult = randoData.WriteToFile();
     if (writeToFileResult.has_value()) {
-        randomizer::ui::UpdateGenerationStatusMsg(
+        randomizer::ui::UpdatePopupStatusMsg(
             fmt::format("Failed to write seed data to file. Reason:\n{}", writeToFileResult.value()));
         DeleteFailedGenerationFiles(r);
         return false;
     }
 
-    randomizer::ui::UpdateGenerationStatusMsg(
+    randomizer::ui::UpdatePopupStatusMsg(
         fmt::format("Seed generated! Hash: {}", randoData.mHash));
     return true;
 }

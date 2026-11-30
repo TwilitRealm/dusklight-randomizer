@@ -929,10 +929,6 @@ void connectToArchipelagoThread() {
 
     ui::UpdatePopupStatusMsg("Connected. Gathering slot info.");
 
-    auto* test1 = &allGameData;
-    auto* test2 = &apWorldData;
-    auto* test3 = &connectionStatus;
-
     while (allGameData.empty() || apWorldData.itemPlacements.empty()) {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }

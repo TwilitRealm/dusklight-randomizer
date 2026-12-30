@@ -82,6 +82,7 @@ Can Survive Two Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OHKO
                        (Can_Use_Bottled_Fairy and count(Empty_Bottle, 2))
 Can Survive Three Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OHKO or 
                          (Can_Use_Bottled_Fairy and count(Empty_Bottle, 3))
+Can Die: Nothing # unless a permadeath setting is added
 Can Smash: Bombs or Ball_and_Chain
 Can Break Webs: Lantern or Bombs or (Ball_and_Chain and Ball_and_Chain_Webs == On)
 Can Light Torches: Lantern

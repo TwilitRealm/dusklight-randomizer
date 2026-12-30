@@ -915,7 +915,7 @@
     Zoras Domain Throne South Underwater Rupee: Can_Complete_Lanayru_Twilight and (Iron_Boots or Zora_Armor)
     Zoras Domain Throne West Gate Underwater Rupee: Can_Complete_Lanayru_Twilight and Iron_Boots
     Zoras Domain Throne West Underwater Rupee: Can_Complete_Lanayru_Twilight and (Iron_Boots or Zora_Armor)
-    Zoras Domain Underwater Goron: Water_Bombs and Iron_Boots and Zora_Armor
+    Zoras Domain Underwater Goron: Water_Bombs and Iron_Boots and (Zora_Armor or Can_Die)
     Zoras Domain Throne Room Twilit Insect: Can_Defeat_Lanayru_Twilit_Insect
   Exits:
     Zoras Throne Room Center: Nothing

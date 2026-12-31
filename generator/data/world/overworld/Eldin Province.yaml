@@ -577,7 +577,7 @@
     Eldin Stockcave Upper Chest: Can_Attract_to_Magnet
   Exits:
     Eldin Field Lava Cave Lower: Can_Attract_to_Magnet
-    Eldin Field Lava Cave Upper Ledge: Can_Attract_to_Magnet
+    Eldin Field Lava Cave Upper Ledge: Nothing
 
 - Name: Eldin Field Lava Cave Lower
   Locations:

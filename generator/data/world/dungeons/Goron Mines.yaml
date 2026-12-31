@@ -47,7 +47,7 @@
 - Name: Goron Mines Central Magnet Room Near Crystal Switch Room
   Region: Goron Mines
   Exits:
-    Goron Mines Crystal Switch Room Water Side: Nothing
+    Goron Mines Crystal Switch Room Water Side Lower: Nothing
     Goron Mines Central Magnet Room Center Tower: "'Can_Activate_Central_Tower_Magnet'"
     Goron Mines Central Magnet Room Near Ceiling Dodongo Room: "'Can_Activate_Highest_Central_Magnet'"
 
@@ -157,7 +157,7 @@
     Goron Mines Crystal Switch Room Small Chest: Nothing
   Exits:
     Goron Mines Crystal Switch Room Water Side Lower: Nothing
-    Goron Mines Crystal Switch Magnet Room Beamos Side: Can_Hit_Crystal_Switch
+    Goron Mines Crystal Switch Room Beamos Side: Can_Hit_Crystal_Switch
 
 - Name: Goron Mines Crystal Switch Room Beamos Side
   Region: Goron Mines
@@ -165,7 +165,7 @@
     Goron Mines After Crystal Switch Room Magnet Wall Chest: Can_Attract_to_Magnet
   Exits:
     Goron Mines Crystal Switch Room Near Outside Room: Bow or (Sword and Can_Attract_to_Magnet)
-    Goron Mines Crystal Switch Room Water Side: Can_Hit_Crystal_Switch
+    Goron Mines Crystal Switch Room Water Side Lower: Can_Hit_Crystal_Switch
 
 - Name: Goron Mines Crystal Switch Room Near Outside Room
   Region: Goron Mines

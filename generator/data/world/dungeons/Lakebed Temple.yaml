@@ -403,7 +403,7 @@
     Lakebed Temple Underwater Maze Small Chest: Nothing
   Exits:
     Lakebed Temple Underwater Maze Room Near Center: Can_Increase_Weight and Water_Bombs
-    Lakebed Temple Underwater Maze Room Near Big Key Room Upper: Can_Increase_Weight and Water_Bombs
+    Lakebed Temple Underwater Maze Room Near Big Key Room Upper: Can_Increase_Weight and (Water_Bombs or Can_Defeat_Bomb_Fish)
     Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel: Can_Descend_Underwater and Can_Refill_Air
 
 - Name: Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel

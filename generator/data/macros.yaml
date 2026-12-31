@@ -78,10 +78,11 @@ Can Use Bottled Fairy: Bottle and 'Fairy_Access'
 # This will have to change if we allow players to start with less than 3 hearts
 Can Survive Damage: Logic_Damage_Multiplier != OHKO or Can_Use_Bottled_Fairy
 Can Survive One Bonk: Bonks_Do_Damage == Off or Can_Survive_Damage
-Can Survive Two Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OHKO or 
+Can Survive Two Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OHKO or
                        (Can_Use_Bottled_Fairy and count(Empty_Bottle, 2))
-Can Survive Three Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OHKO or 
+Can Survive Three Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OHKO or
                          (Can_Use_Bottled_Fairy and count(Empty_Bottle, 3))
+Can Die: Intentional_Deaths == On
 Can Smash: Bombs or Ball_and_Chain
 Can Break Webs: Lantern or Bombs or (Ball_and_Chain and Ball_and_Chain_Webs == On)
 Can Light Torches: Lantern
@@ -95,13 +96,14 @@ Can Attract to Magnet: Iron_Boots
 Can Increase Weight: Iron_Boots or (Can_Do_Niche_Stuff and Magic_Armor)
 Can Press Heavy Floor Switch: Can_Increase_Weight or (Can_Do_Niche_Stuff and Ball_and_Chain)
 Can Descend Underwater: Can_Increase_Weight or Zora_Armor
+Can Swim Underwater: Zora_Armor or (Swimming_Without_Zora_Armor == On and Can_Descend_Underwater)
 Can Refill Air: Zora_Armor # or glitched logic water bombs
 Can Cross Quicksand: Wolf_Link or Spinner
 Can Break Armor: Ball_and_Chain
 Can Break Ice: Ball_and_Chain
 Can Launch Cannonball: Bombs
 Can Knock Down Hyrule Castle Painting: Bow or (Can_Do_Niche_Stuff and (Bombs or Jump_Strike))
-Can Knock Down Hanging Baba: Bow or Clawshot or Gale_Boomerang or Slingshot 
+Can Knock Down Hanging Baba: Bow or Clawshot or Gale_Boomerang or Slingshot
 
 Has Damaging Item: Sword or Ball_and_Chain or Bow or Bombs or Iron_Boots or Wolf_Link or Spinner
 Can Hit Crystal Switch: Clawshot or Has_Damaging_Item
@@ -122,11 +124,11 @@ Can Midna Charge: Wolf_Link and Can_Complete_MDH and Can_Complete_All_Twilight
 # REGULAR ENEMIES
 
 # A lot of enemies use this identical logical requirement
-Can Defeat Generic Enemy: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Bombs or 
+Can Defeat Generic Enemy: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Bombs or
                           Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
 
 Can Defeat Shadow Beast: Sword or Can_Midna_Charge
-Can Defeat Keese: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Slingshot or 
+Can Defeat Keese: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Slingshot or
                   Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat Fire Keese: Can_Defeat_Keese
 Can Defeat Ice Keese: Can_Defeat_Keese
@@ -150,7 +152,7 @@ Can Defeat Stalhound: Can_Defeat_Generic_Enemy
 Can Defeat Kargarok: Can_Defeat_Generic_Enemy
 Can Defeat Goron: Sword or Ball_and_Chain or Bow or Spinner or Shield_Attack or Slingshot or Clawshot or Bombs or
                   (Can_Do_Niche_Stuff and Iron_Boots) or (Can_Do_Difficult_Combat and Lantern) or Can_Use_Back_Slice_as_Sword
-Can Defeat Torch Slug: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs 
+Can Defeat Torch Slug: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs
 Can Defeat Dodongo: Can_Defeat_Generic_Enemy
 Can Defeat Beamos: Ball_and_Chain or Bow or Bombs
 Can Defeat Leever: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Bombs or (Can_Do_Niche_Stuff and Iron_Boots)
@@ -178,7 +180,7 @@ Can Defeat White Wolfos: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link 
 Can Defeat Chilfos: Can_Defeat_Generic_Enemy
 Can Defeat Mini Freezard: Can_Defeat_Generic_Enemy
 Can Defeat Freezard: Ball_and_Chain
-Can Defeat Young Gohma: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Bombs or 
+Can Defeat Young Gohma: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link or Bombs or
                         (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat Baby Gohma: Can_Defeat_Generic_Enemy or Slingshot or Clawshot
 Can Defeat Armos: Can_Defeat_Generic_Enemy or Clawshot
@@ -186,26 +188,26 @@ Can Defeat Zant Head: Sword or Wolf_Link or Can_Use_Back_Slice_as_Sword
 
 # MINIBOSSES
 
-Can Defeat Ook: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or 
+Can Defeat Ook: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or
                 Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat Dangoro: Can_Attract_to_Magnet and (Sword or Wolf_Link or Bomb_Arrows or (Can_Do_Niche_Stuff and Ball_and_Chain))
-Can Defeat Deku Toad: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or 
+Can Defeat Deku Toad: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or
                       Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat King Bulblin Desert: Sword or Ball_and_Chain or Wolf_Link or Giant_Quiver or Can_Use_Back_Slice_as_Sword or
                                 (Can_Do_Difficult_Combat and (Spinner or Iron_Boots or Bombs or Big_Quiver))
 Can Defeat Deathsword: Can_Use_Senses and Sword and (Clawshot or Bow or Gale_Boomerang)
-Can Defeat Darkhammer: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or 
+Can Defeat Darkhammer: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or
                        (Can_Use_Back_Slice_as_Sword and Can_Do_Difficult_Combat) or (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat Darknut: Sword or (Can_Do_Difficult_Combat and (Bombs or Ball_and_Chain))
 Can Defeat Aerolfos: Clawshot and (Sword or Ball_and_Chain or Wolf_Link or (Can_Do_Niche_Stuff and Iron_Boots))
 Can Defeat Phantom Zant: Sword or Wolf_Link
-Can Defeat King Bulblin Castle: Sword or Ball_and_Chain or Wolf_Link or Big_Quiver or (Can_Do_Difficult_Combat and 
+Can Defeat King Bulblin Castle: Sword or Ball_and_Chain or Wolf_Link or Big_Quiver or (Can_Do_Difficult_Combat and
                                 (Spinner or Iron_Boots or Bombs or Can_Use_Back_Slice_as_Sword))
 
 # BOSSES
 
-Can Defeat Diababa: Can_Launch_Bombs or (Gale_Boomerang and 
-                      (Sword or Ball_and_Chain or Wolf_Link or Bombs or 
+Can Defeat Diababa: Can_Launch_Bombs or (Gale_Boomerang and
+                      (Sword or Ball_and_Chain or Wolf_Link or Bombs or
                         (Can_Do_Difficult_Combat and Can_Use_Back_Slice_as_Sword) or (Can_Do_Niche_Stuff and Iron_Boots)))
 Can Defeat Fyrus: Bow and Can_Attract_to_Magnet and (Sword or (Can_Do_Difficult_Combat and Can_Use_Back_Slice_as_Sword))
 Can Defeat Morpheel: Can_Increase_Weight and Clawshot and Sword and Can_Refill_Air
@@ -226,12 +228,12 @@ Can Complete Prologue: Skip_Prologue == On or (Sword and Slingshot and Can_Open_
 # which is part of a stage that players can warp from.
 Can Use Warp Portals: Wolf_Link and 'Can_Warp' and Can_Complete_Prologue
 
-Can Free All Monkeys in Forest Temple: "'Can_Free_Monkey_in_Entrance_Room' and 'Can_Free_Monkey_on_Totem' and 
+Can Free All Monkeys in Forest Temple: "'Can_Free_Monkey_in_Entrance_Room' and 'Can_Free_Monkey_on_Totem' and
                                         'Can_Free_Monkey_in_Big_Baba_Room' and 'Can_Free_Monkey_in_West_Tileworm_Room' and
                                         'Can_Free_Monkey_in_East_Tileworm_Room' and 'Can_Free_Monkey_in_Dark_Spider_Room' and
                                         'Can_Free_Monkey_in_North_Deku_Like_Room'"
 
-Has Sword For Temple of Time: Temple_of_Time_Sword_Requirement == None or 
+Has Sword For Temple of Time: Temple_of_Time_Sword_Requirement == None or
                               (Temple_of_Time_Sword_Requirement == Wooden_Sword and Sword) or
                               (Temple_of_Time_Sword_Requirement == Ordon_Sword and Ordon_Sword) or
                               (Temple_of_Time_Sword_Requirement == Master_Sword and Master_Sword) or
@@ -239,11 +241,11 @@ Has Sword For Temple of Time: Temple_of_Time_Sword_Requirement == None or
 
 Can Clear Forest: Can_Complete_Faron_Twilight and ('Can_Complete_Forest_Temple' or Faron_Woods_Logic == Open)
 
-Can Complete All Dungeons: "'Can_Complete_Forest_Temple' and 'Can_Complete_Goron_Mines' and 'Can_Complete_Lakebed_Temple' and 
+Can Complete All Dungeons: "'Can_Complete_Forest_Temple' and 'Can_Complete_Goron_Mines' and 'Can_Complete_Lakebed_Temple' and
                             'Can_Complete_Arbiters_Grounds' and 'Can_Complete_Snowpeak_Ruins' and 'Can_Complete_Temple_of_Time' and
                             'Can_Complete_City_in_the_Sky' and 'Can_Complete_Palace_of_Twilight'"
 
-Can Break Hyrule Castle Barrier: Hyrule_Barrier_Requirements == Open or 
+Can Break Hyrule Castle Barrier: Hyrule_Barrier_Requirements == Open or
                                 (Hyrule_Barrier_Requirements == Vanilla and 'Can_Complete_Palace_of_Twilight') or
                                 (Hyrule_Barrier_Requirements == Fused_Shadows and count(Progressive_Fused_Shadow, Hyrule_Barrier_Fused_Shadows)) or
                                 (Hyrule_Barrier_Requirements == Mirror_Shards and count(Progressive_Mirror_Shard, Hyrule_Barrier_Mirror_Shards)) or

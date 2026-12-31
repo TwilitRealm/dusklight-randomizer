@@ -5,7 +5,7 @@
   Region: Lakebed Temple
   Dungeon Start Area: True
   Exits:
-    Lakebed Temple Lobby: Can_Refill_Air or Master_Sword # w/ Master Sword you can save and quit, reload puts you in lobby
+    Lakebed Temple Lobby: Can_Refill_Air or (Can_Do_Niche_Stuff and Shadow_Crystal) # w/ Shadow Crystal you can save and quit, reload puts you in lobby
     Lake Hylia Lakebed Temple Entrance: Nothing
 
 - Name: Lakebed Temple Lobby
@@ -54,7 +54,7 @@
   Exits:
     Lakebed Temple East Waterwheel Room First Floor Near Circling Current Room: Nothing
     Lakebed Temple Central Room: Nothing
-    
+
 - Name: Lakebed Temple Circling Current Room East Upper
   Region: Lakebed Temple
   Exits:
@@ -388,7 +388,7 @@
 - Name: Lakebed Temple Underwater Maze Room Near Waterwheel Room
   Region: Lakebed Temple
   Exits:
-    Lakebed Temple Underwater Maze Room Near Center: Can_Descend_Underwater
+    Lakebed Temple Underwater Maze Room Near Center: Can_Swim_Underwater
     Lakebed Temple West Waterwheel Room Lower Near Underwater Maze Room: Nothing
 
 - Name: Lakebed Temple Underwater Maze Room Near Center
@@ -403,8 +403,8 @@
     Lakebed Temple Underwater Maze Small Chest: Nothing
   Exits:
     Lakebed Temple Underwater Maze Room Near Center: Can_Increase_Weight and Water_Bombs
-    Lakebed Temple Underwater Maze Room Near Big Key Room Upper: Can_Increase_Weight and (Water_Bombs or Can_Defeat_Bomb_Fish)
-    Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel: Can_Descend_Underwater and Can_Refill_Air
+    Lakebed Temple Underwater Maze Room Near Big Key Room Upper: Can_Increase_Weight and Water_Bombs
+    Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel: Can_Swim_Underwater and Can_Refill_Air
 
 - Name: Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel
   Region: Lakebed Temple

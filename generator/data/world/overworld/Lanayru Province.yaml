@@ -638,7 +638,7 @@
   Exits:
     Lake Hylia Shell Blade Grotto Ledge: Can_Talk_to_Humans and 'Can_Farm_Rupees'
     Lake Hylia Bridge North: Can_Open_Doors
-    Lake Hylia: Can_Talk_to_Humans
+    Lake Hylia: Can_Talk_to_Humans and 'Can_Farm_Rupees'
 
 - Name: Lake Hylia Shell Blade Grotto Ledge
   Map Sector: Lanayru Province

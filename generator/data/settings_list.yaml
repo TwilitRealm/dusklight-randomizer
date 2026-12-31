@@ -650,9 +650,21 @@
   Options:
     - "Off": "Back Slicing without a sword will not be logically required to do damage."
     - "On": "Back Slicing without a sword can be logically required to do damage."
-    
+
 - Name: Ball and Chain Webs
   Default Option: "Off"
   Options:
     - "Off": "Ball and Chain will not be required to break webs."
     - "On": "Ball and Chain may be required to break webs."
+
+- Name: Swimming Without Zora Armor
+  Default Option: "Off"
+  Options:
+    - "Off": "Swimming mobility in large underwater spaces will logically require Zora Armor."
+    - "On": "Swimming mobility in large underwater spaces without Zora Armor may be logically required."
+
+- Name: Intentional Deaths
+  Default Option: "Off"
+  Options:
+    - "Off": "Intentional death will never be logically required."
+    - "On": "Intentional death may be logically required."

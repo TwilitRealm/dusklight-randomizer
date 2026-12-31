@@ -4,8 +4,8 @@
   Region: City in the Sky
   Dungeon Start Area: True
   Locations:
-    City in the Sky Underwater West Chest: Iron_Boots
-    City in the Sky Underwater East Chest: Iron_Boots
+    City in the Sky Underwater West Chest: Can_Increase_Weight
+    City in the Sky Underwater East Chest: Can_Increase_Weight
   Exits:
     Lake Hylia: Clawshot # Or Nothing after fall entrance is set
     City in the Sky Oocca Hallway Near Entrance: Can_Hit_Crystal_Switch_at_Range
@@ -74,9 +74,9 @@
 - Name: City in the Sky Lobby Above Highest Grating
   Region: City in the Sky
   Events:
-    Can Disable City in the Sky Lobby Ceiling Fan: Iron_Boots and Clawshot
+    Can Disable City in the Sky Lobby Ceiling Fan: Can_Increase_Weight and Clawshot
   Locations:
-    City in the Sky Big Key Chest: Iron_Boots
+    City in the Sky Big Key Chest: Can_Increase_Weight
   Exits:
     City in the Sky Lobby Above Ceiling Fan: Nothing
     City in the Sky Outside Central Tower Ropes: Nothing

@@ -5,13 +5,13 @@
   Region: Goron Mines
   Dungeon Start Area: True
   Exits:
-    Goron Mines Entrance Room Upper Platforms: Can_Break_Wooden_Barrier and Iron_Boots
+    Goron Mines Entrance Room Upper Platforms: Can_Break_Wooden_Barrier and Can_Press_Heavy_Floor_Switch
     Death Mountain Sumo Hall Goron Mines Tunnel: Nothing
 
 - Name: Goron Mines Entrance Room Upper Platforms
   Region: Goron Mines
   Events:
-    Can Open Goron Mines Entrance Room Iron Gate: Iron_Boots
+    Can Open Goron Mines Entrance Room Iron Gate: Can_Press_Heavy_Floor_Switch
   Locations:
     Goron Mines Entrance Chest: Nothing
   Exits:
@@ -32,13 +32,13 @@
     Goron Mines Main Magnet Room Bottom Chest: Nothing
   Exits:
     Goron Mines Magnet Ceiling Room Lower: Goron_Mines_Small_Key or Small_Keys == Keysy
-    Goron Mines Central Magnet Room Center Tower: (Active_Goron_Mines_Magnets == On and Iron_Boots) or 'Can_Activate_Central_Tower_Magnet'
+    Goron Mines Central Magnet Room Center Tower: (Active_Goron_Mines_Magnets == On or 'Can_Activate_Central_Tower_Magnet') and Can_Attract_to_Magnet
     Goron Mines Entrance Room Near Central Magnet Room: Nothing
 
 - Name: Goron Mines Central Magnet Room Center Tower
   Region: Goron Mines
   Events:
-    Can Activate Central Tower Magnet: Iron_Boots
+    Can Activate Central Tower Magnet: Can_Press_Heavy_Floor_Switch
   Exits:
     Goron Mines Central Magnet Room Near Crystal Switch Room: "'Can_Activate_Central_Tower_Magnet'"
     Goron Mines Central Magnet Room Near Entrance: "'Can_Activate_Central_Tower_Magnet'"
@@ -47,14 +47,14 @@
 - Name: Goron Mines Central Magnet Room Near Crystal Switch Room
   Region: Goron Mines
   Exits:
-    Goron Mines Crystal Switch Room Water Side: Nothing
+    Goron Mines Crystal Switch Room Water Side Lower: Nothing
     Goron Mines Central Magnet Room Center Tower: "'Can_Activate_Central_Tower_Magnet'"
     Goron Mines Central Magnet Room Near Ceiling Dodongo Room: "'Can_Activate_Highest_Central_Magnet'"
 
 - Name: Goron Mines Central Magnet Room Near Ceiling Dodongo Room
   Region: Goron Mines
   Events:
-    Can Activate Highest Central Magnet: Bow and Iron_Boots
+    Can Activate Highest Central Magnet: Bow and Can_Press_Heavy_Floor_Switch
   Locations:
     Goron Mines Main Magnet Room Top Chest: Nothing
   Exits:
@@ -77,7 +77,7 @@
 - Name: Goron Mines Magnet Ceiling Room Upper Near First Magnet Floor Room
   Region: Goron Mines
   Exits:
-    Goron Mines Magnet Ceiling Room Ceiling: Iron_Boots
+    Goron Mines Magnet Ceiling Room Ceiling: Can_Press_Heavy_Floor_Switch and Can_Attract_to_Magnet
     Goron Mines Magnet Ceiling Room Lower: Nothing
 
 - Name: Goron Mines Magnet Ceiling Room Ceiling
@@ -100,7 +100,7 @@
 - Name: Goron Mines First Magnet Floor Room Lower
   Region: Goron Mines
   Exits:
-    Goron Mines First Magnet Floor Room Lower Near Gor Amatos Room: Iron_Boots
+    Goron Mines First Magnet Floor Room Lower Near Gor Amatos Room: Can_Attract_to_Magnet
 
 - Name: Goron Mines First Magnet Floor Room Lower Near Gor Amatos Room
   Region: Goron Mines
@@ -111,7 +111,7 @@
 - Name: Goron Mines First Magnet Floor Room Upper Near Gor Amatos Room
   Region: Goron Mines
   Exits:
-    Goron Mines First Magnet Floor Room Upper Near Magnet Ceiling Room: Iron_Boots
+    Goron Mines First Magnet Floor Room Upper Near Magnet Ceiling Room: Can_Attract_to_Magnet
     Goron Mines First Magnet Floor Room Lower Near Gor Amatos Room: Nothing
     Goron Mines Gor Amato Room Upper: Nothing
 
@@ -119,7 +119,7 @@
   Region: Goron Mines
   Exits:
     Goron Mines Magnet Ceiling Room Upper Near First Magnet Floor Room: Nothing
-    Goron Mines First Magnet Floor Room Upper Near Gor Amatos Room: Iron_Boots
+    Goron Mines First Magnet Floor Room Upper Near Gor Amatos Room: Can_Attract_to_Magnet
     Goron Mines First Magnet Floor Room Lower: Nothing
 
 # GORON MINES GOR AMATO ROOM
@@ -142,22 +142,30 @@
 
 # GORON MINES CRYSTAL SWITCH ROOM
 
-- Name: Goron Mines Crystal Switch Room Water Side
+- Name: Goron Mines Crystal Switch Room Water Side Lower
   Region: Goron Mines
   Locations:
-    Goron Mines Crystal Switch Room Underwater Chest: Iron_Boots
-    Goron Mines Crystal Switch Room Small Chest: Iron_Boots
+    Goron Mines Crystal Switch Room Underwater Chest: Can_Increase_Weight
   Exits:
-    Goron Mines Crystal Switch Room Beamos Side: Can_Hit_Crystal_Switch_at_Range or (Can_Hit_Crystal_Switch and Iron_Boots)
+    Goron Mines Crystal Switch Room Beamos Side: Can_Hit_Crystal_Switch_at_Range
+    Goron Mines Crystal Switch Room Water Side Upper: Can_Increase_Weight and Can_Press_Heavy_Floor_Switch and Can_Attract_to_Magnet
     Goron Mines Central Magnet Room Near Crystal Switch Room: Nothing
+
+- Name: Goron Mines Crystal Switch Room Water Side Upper
+  Region: Goron Mines
+  Locations:
+    Goron Mines Crystal Switch Room Small Chest: Nothing
+  Exits:
+    Goron Mines Crystal Switch Room Water Side Lower: Nothing
+    Goron Mines Crystal Switch Room Beamos Side: Can_Hit_Crystal_Switch
 
 - Name: Goron Mines Crystal Switch Room Beamos Side
   Region: Goron Mines
   Locations:
-    Goron Mines After Crystal Switch Room Magnet Wall Chest: Iron_Boots
+    Goron Mines After Crystal Switch Room Magnet Wall Chest: Can_Attract_to_Magnet
   Exits:
-    Goron Mines Crystal Switch Room Near Outside Room: Bow or (Sword and Iron_Boots)
-    Goron Mines Crystal Switch Room Water Side: Can_Hit_Crystal_Switch
+    Goron Mines Crystal Switch Room Near Outside Room: Bow or (Sword and Can_Attract_to_Magnet)
+    Goron Mines Crystal Switch Room Water Side Lower: Can_Hit_Crystal_Switch
 
 - Name: Goron Mines Crystal Switch Room Near Outside Room
   Region: Goron Mines
@@ -171,11 +179,11 @@
   Region: Goron Mines
   Locations:
     Goron Mines Outside Beamos Chest: Nothing
-    Goron Mines Outside Underwater Chest: Iron_Boots and (Sword or Water_Bombs) # Can also just swim over the barrier
+    Goron Mines Outside Underwater Chest: Can_Increase_Weight and (Sword or Water_Bombs) # Can also just swim over the barrier
     Goron Mines Outside Clawshot Chest: Clawshot and (Bow or Slingshot)
   Exits:
     Goron Mines Floor Turning Room Near Outside Room: count(Goron_Mines_Small_Key, 3) or Small_Keys == Keysy
-    Goron Mines Outside Room Near Boss Door Room: Clawshot or (Can_Defeat_Beamos and Iron_Boots and Bow)
+    Goron Mines Outside Room Near Boss Door Room: Clawshot or (Can_Defeat_Beamos and Can_Attract_to_Magnet and Bow)
 
 - Name: Goron Mines Outside Room Near Boss Door Room
   Region: Goron Mines
@@ -188,7 +196,7 @@
 - Name: Goron Mines Floor Turning Room Near Outside Room
   Region: Goron Mines
   Exits:
-    Goron Mines Floor Turning Room Near Gor Ebizo Room Lower: Iron_Boots
+    Goron Mines Floor Turning Room Near Gor Ebizo Room Lower: Can_Attract_to_Magnet
     Goron Mines Outside Room: Nothing
 
 - Name: Goron Mines Floor Turning Room Near Gor Ebizo Room Lower
@@ -200,7 +208,7 @@
 - Name: Goron Mines Floor Turning Room Near Gor Ebizo Room Upper
   Region: Goron Mines
   Exits:
-    Goron Mines Floor Turning Room Near Miniboss Room: Iron_Boots
+    Goron Mines Floor Turning Room Near Miniboss Room: Can_Attract_to_Magnet
     Goron Mines Floor Turning Room Near Gor Ebizo Room Lower: Nothing
     Goron Mines Floor Turning Room Near Outside Room: Nothing
     Goron Mines Gor Ebizo Room Upper: Nothing
@@ -299,7 +307,7 @@
 - Name: Goron Mines Ceiling Dodongo Room Near Ceiling Dodongo
   Region: Goron Mines
   Events:
-    Can Hit Ceiling Dodongo Switch: Iron_Boots and Bow
+    Can Hit Ceiling Dodongo Switch: Can_Attract_to_Magnet and Bow
   Exits:
     Goron Mines Ceiling Dodongo Room Near Central Magnet Room: "'Can_Hit_Ceiling_Dodongo_Switch'"
     Goron Mines Ceiling Dodongo Room Near Beamos Circle Room: Gale_Boomerang or Clawshot or Bow # to get rid of ceiling torch slugs

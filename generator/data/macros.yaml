@@ -85,6 +85,7 @@ Can Survive Three Bonks: Bonks_Do_Damage == Off or Logic_Damage_Multiplier != OH
 Can Smash: Bombs or Ball_and_Chain
 Can Break Webs: Lantern or Bombs or (Ball_and_Chain and Ball_and_Chain_Webs == On)
 Can Light Torches: Lantern
+Can Navigate Dark Caves: Lantern or (Navigate_Dark_Caves == On)
 Can Extinguish Torches: Gale_Boomerang
 Can Launch Bombs: Bombs and (Gale_Boomerang or Bow)
 Can Break Monkey Cage: Sword or Iron_Boots or Spinner or Ball_and_Chain or Wolf_Link or Bombs or

@@ -91,7 +91,7 @@ Can Break Monkey Cage: Sword or Iron_Boots or Spinner or Ball_and_Chain or Wolf_
                        Bow or Clawshot or (Can_Do_Niche_Stuff and Shield_Attack)
 Can Cut Hanging Web: Clawshot or Bow or Gale_Boomerang or Ball_and_Chain
 Can Break Wooden Barrier: Sword or Can_Smash or Wolf_Link or Can_Use_Back_Slice_as_Sword
-Can Walk on Magnet: Iron_Boots
+Can Attract to Magnet: Iron_Boots
 Can Increase Weight: Iron_Boots or (Can_Do_Niche_Stuff and Magic_Armor)
 Can Press Heavy Floor Switch: Can_Increase_Weight or (Can_Do_Niche_Stuff and Ball_and_Chain)
 Can Descend Underwater: Can_Increase_Weight or Zora_Armor
@@ -158,7 +158,8 @@ Can Defeat Helmasaur: Can_Defeat_Generic_Enemy
 Can Defeat Tektite: Can_Defeat_Generic_Enemy
 Can Defeat Toado: Sword or Ball_and_Chain or Bow or Spinner or Wolf_Link
 Can Defeat Water Toadpoli: Sword or Ball_and_Chain or Bow or Shield_Attack or (Can_Do_Difficult_Combat and Wolf_Link)
-Can Defeat Shell Blade: Water_Bombs or (Sword and (Iron_Boots or (Can_Do_Niche_Stuff and Magic_Armor)))
+Can Defeat Shell Blade: Water_Bombs or (Sword and Can_Increase_Weight)
+Can Defeat Bomb Fish: Water_Bombs or (Sword and Can_Increase_Weight) or Clawshot
 Can Defeat Lizalfos: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or
                      Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat Dinalfos: Sword or Ball_and_Chain or Wolf_Link
@@ -187,7 +188,7 @@ Can Defeat Zant Head: Sword or Wolf_Link or Can_Use_Back_Slice_as_Sword
 
 Can Defeat Ook: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or 
                 Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
-Can Defeat Dangoro: Iron_Boots and (Sword or Wolf_Link or Bomb_Arrows or (Can_Do_Niche_Stuff and Ball_and_Chain))
+Can Defeat Dangoro: Can_Attract_to_Magnet and (Sword or Wolf_Link or Bomb_Arrows or (Can_Do_Niche_Stuff and Ball_and_Chain))
 Can Defeat Deku Toad: Sword or Ball_and_Chain or Bow or Wolf_Link or Bombs or 
                       Can_Use_Back_Slice_as_Sword or (Can_Do_Niche_Stuff and Iron_Boots)
 Can Defeat King Bulblin Desert: Sword or Ball_and_Chain or Wolf_Link or Giant_Quiver or Can_Use_Back_Slice_as_Sword or
@@ -206,14 +207,14 @@ Can Defeat King Bulblin Castle: Sword or Ball_and_Chain or Wolf_Link or Big_Quiv
 Can Defeat Diababa: Can_Launch_Bombs or (Gale_Boomerang and 
                       (Sword or Ball_and_Chain or Wolf_Link or Bombs or 
                         (Can_Do_Difficult_Combat and Can_Use_Back_Slice_as_Sword) or (Can_Do_Niche_Stuff and Iron_Boots)))
-Can Defeat Fyrus: Bow and Iron_Boots and (Sword or (Can_Do_Difficult_Combat and Can_Use_Back_Slice_as_Sword))
-Can Defeat Morpheel: Iron_Boots and Clawshot and Sword and Can_Refill_Air
+Can Defeat Fyrus: Bow and Can_Attract_to_Magnet and (Sword or (Can_Do_Difficult_Combat and Can_Use_Back_Slice_as_Sword))
+Can Defeat Morpheel: Can_Increase_Weight and Clawshot and Sword and Can_Refill_Air
 Can Defeat Stallord: Spinner and (Sword or Can_Do_Difficult_Combat)
 Can Defeat Blizzeta: Ball_and_Chain
 Can Defeat Armogohma: Bow and Dominion_Rod
-Can Defeat Argorok: Double_Clawshots and Ordon_Sword and (Iron_Boots or (Can_Do_Niche_Stuff and Magic_Armor))
-Can Defeat Zant: Master_Sword and Gale_Boomerang and (Iron_Boots or (Can_Do_Niche_Stuff and Magic_Armor)) and 
-                 Can_Refill_Air and Clawshot and Ball_and_Chain 
+Can Defeat Argorok: Double_Clawshots and Ordon_Sword and Can_Increase_Weight
+Can Defeat Zant: Master_Sword and Gale_Boomerang and Can_Increase_Weight and Can_Refill_Air and Clawshot and
+                 Ball_and_Chain
 
 Can Open North Faron Woods Gate: North_Faron_Woods_Gate_Key or Small_Keys == Keysy
 # Check for shadow crystal instead of Can_Dig so we aren't checking for wolf and human simultaneously

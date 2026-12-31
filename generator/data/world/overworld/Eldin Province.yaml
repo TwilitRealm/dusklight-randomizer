@@ -69,8 +69,8 @@
     Can Start Eldin Twilight: Twilight_Wolf or (Sword and Twilight_Human)
   Locations:
     Kakariko Village Warp Portal: Nothing
-    Eldin Spring Underwater Chest: Can_Smash and Iron_Boots
-    Eldin Spring Underwater Boulder Rupee: Water_Bombs and (Iron_Boots or Zora_Armor) and Can_Complete_Eldin_Twilight
+    Eldin Spring Underwater Chest: Can_Smash and Can_Increase_Weight
+    Eldin Spring Underwater Boulder Rupee: Water_Bombs and Can_Descend_Underwater and Can_Complete_Eldin_Twilight
     Kakariko Village Bomb Rock Spire Heart Piece: Bombs and Gale_Boomerang
     Kakariko Village Bell Rupee: Shadow_Crystal and Can_Launch_Bombs and Can_Complete_Eldin_Twilight
     Kakariko Village Hot Spring Ledge Box Rupee: (Shadow_Crystal or Gale_Boomerang) and Can_Complete_Eldin_Twilight
@@ -206,12 +206,12 @@
   Twilight: Eldin
   Can Warp: True
   Locations: 
-    Kakariko Graveyard Underwater Boulder Rupee: (Iron_Boots or Zora_Armor) and Water_Bombs
+    Kakariko Graveyard Underwater Boulder Rupee: Can_Descend_Underwater and Water_Bombs
     Rutelas Blessing: "'Can_Follow_Rutella'"
     Gift From Ralis: Asheis_Sketch and 'Can_Follow_Rutella'
     Kakariko Graveyard Hint Sign: Nothing
   Exits:
-    Lake Hylia: Water_Bombs and (Iron_Boots or Zora_Armor)
+    Lake Hylia: Water_Bombs and Can_Descend_Underwater
     Kakariko Graveyard: "'Can_Follow_Rutella'"
 
 - Name: Kakariko Malo Mart
@@ -455,7 +455,7 @@
   Can Warp: True
   Can Change Time: True
   Exits:
-    Death Mountain Sumo Hall Elevator: Iron_Boots
+    Death Mountain Sumo Hall Elevator: Can_Increase_Weight
     Death Mountain Volcano: Nothing
 
 - Name: Death Mountain Outside Sumo Hall
@@ -479,7 +479,7 @@
   Can Warp: True
   Exits:
     Death Mountain Sumo Hall: Goron_Mines_Entrance != Closed or 'Can_Wrestle_Goron_Elder'
-    Death Mountain Lower Elevator: Iron_Boots
+    Death Mountain Lower Elevator: Can_Increase_Weight
 
 - Name: Death Mountain Sumo Hall
   Can Transform: If Transform Anywhere
@@ -574,10 +574,10 @@
 
 - Name: Eldin Field Lava Cave Upper
   Locations:
-    Eldin Stockcave Upper Chest: Iron_Boots
+    Eldin Stockcave Upper Chest: Can_Attract_to_Magnet
   Exits:
-    Eldin Field Lava Cave Lower: Iron_Boots
-    Eldin Field Lava Cave Upper Ledge: Nothing
+    Eldin Field Lava Cave Lower: Can_Attract_to_Magnet
+    Eldin Field Lava Cave Upper Ledge: Can_Attract_to_Magnet
 
 - Name: Eldin Field Lava Cave Lower
   Locations:

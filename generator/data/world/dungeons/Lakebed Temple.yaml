@@ -5,7 +5,7 @@
   Region: Lakebed Temple
   Dungeon Start Area: True
   Exits:
-    Lakebed Temple Lobby: Zora_Armor
+    Lakebed Temple Lobby: Can_Refill_Air or Master_Sword # w/ Master Sword you can save and quit, reload puts you in lobby
     Lake Hylia Lakebed Temple Entrance: Nothing
 
 - Name: Lakebed Temple Lobby
@@ -17,7 +17,7 @@
     Lakebed Temple Lobby Rear Chest: Nothing
   Exits:
     Lakebed Temple Lobby Near Stalactite Room: "'Can_Pull_Lakebed_Lobby_Lever'"
-    Lakebed Temple Entrance: Zora_Armor
+    Lakebed Temple Entrance: Can_Refill_Air
 
 - Name: Lakebed Temple Lobby Near Stalactite Room
   Region: Lakebed Temple
@@ -102,7 +102,7 @@
     Lakebed Temple Central Room Small Chest: Human_Link
     Lakebed Temple Central Room Chest: Human_Link
     Lakebed Temple Chandelier Chest: Clawshot
-    Lakebed Temple Central Room Spire Chest: Iron_Boots and ('Can_Pull_West_Water_Supply_Lever' or 'Can_Pull_East_Water_Supply_Lever')
+    Lakebed Temple Central Room Spire Chest: Can_Increase_Weight and ('Can_Pull_West_Water_Supply_Lever' or 'Can_Pull_East_Water_Supply_Lever')
   Exits:
     Lakebed Temple Circling Current Room East Lower: "'Can_Turn_Lakebed_Staircase'"
     Lakebed Temple Circling Current Room East Upper: "'Can_Turn_Lakebed_Staircase' and (Lakebed_Temple_Small_Key or Small_Keys == Keysy)"
@@ -216,8 +216,8 @@
   Events:
     Can Pull East Water Supply Lever: Can_Climb_Vines and Can_Climb_Ladders and Can_Pull_Lakebed_Levers
   Locations:
-    Lakebed Temple East Water Supply Small Chest: Can_Climb_Vines and Iron_Boots # Boots required incase someone activates the lever and falls down
-    Lakebed Temple East Water Supply Clawshot Chest: Can_Climb_Vines and Clawshot and Iron_Boots
+    Lakebed Temple East Water Supply Small Chest: Can_Climb_Vines and Can_Increase_Weight # Weight required to reclimb in case someone activates the lever and falls down
+    Lakebed Temple East Water Supply Clawshot Chest: Can_Climb_Vines and Clawshot and Can_Increase_Weight
 
 # LAKEBED TEMPLE WATER JET ROOM (the room before the miniboss)
 
@@ -230,17 +230,17 @@
 - Name: Lakebed Temple Water Jet Room Water Side Underwater
   Region: Lakebed Temple
   Locations:
-    Lakebed Temple Before Deku Toad Underwater Left Chest: Iron_Boots
-    Lakebed Temple Before Deku Toad Underwater Right Chest: Iron_Boots
+    Lakebed Temple Before Deku Toad Underwater Left Chest: Can_Increase_Weight
+    Lakebed Temple Before Deku Toad Underwater Right Chest: Can_Increase_Weight
   Exits:
     Lakebed Temple Water Jet Room Water Side Near East Waterwheel Room: count(Lakebed_Temple_Small_Key, 3) or Small_Keys == Keysy
-    Lakebed Temple Water Jet Room Water Side Near MiniBoss Room: Iron_Boots and Water_Bombs
+    Lakebed Temple Water Jet Room Water Side Near MiniBoss Room: Can_Increase_Weight and Water_Bombs
 
 - Name: Lakebed Temple Water Jet Room Water Side Near MiniBoss Room
   Region: Lakebed Temple
   Exits:
-    Deku Toad Miniboss Room Water Tunnel: Zora_Armor
-    Lakebed Temple Water Jet Room Water Side Underwater: Zora_Armor and Iron_Boots and Water_Bombs
+    Deku Toad Miniboss Room Water Tunnel: Can_Descend_Underwater and Can_Refill_Air
+    Lakebed Temple Water Jet Room Water Side Underwater: Can_Refill_Air and Can_Increase_Weight and Water_Bombs
 
 - Name: Lakebed Temple Water Jet Room Land Side
   Region: Lakebed Temple
@@ -254,8 +254,8 @@
 
 - Name: Deku Toad Miniboss Room Water Tunnel
   Exits:
-    Deku Toad Miniboss Room Battle Arena: Zora_Armor
-    Lakebed Temple Water Jet Room Water Side Near MiniBoss Room: Zora_Armor
+    Deku Toad Miniboss Room Battle Arena: Nothing
+    Lakebed Temple Water Jet Room Water Side Near MiniBoss Room: Can_Descend_Underwater
 
 - Name: Deku Toad Miniboss Room Battle Arena
   Events:
@@ -337,7 +337,7 @@
 - Name: Lakebed Temple Outside West Waterwheel Room Southwest Pond
   Region: Lakebed Temple
   Locations:
-    Lakebed Temple West Second Floor Southwest Underwater Chest: Iron_Boots
+    Lakebed Temple West Second Floor Southwest Underwater Chest: Can_Increase_Weight
   Exits:
     Lakebed Temple Outside West Waterwheel Room Southwest Near West Water Supply Room: Clawshot or 'Can_Pull_West_Water_Supply_Lever'
     Lakebed Temple Outside West Waterwheel Room Southwest: "'Can_Pull_West_Water_Supply_Lever'"
@@ -375,10 +375,10 @@
 - Name: Lakebed Temple West Water Supply Room
   Region: Lakebed Temple
   Events:
-    Can Pull West Water Supply Lever: Clawshot and Can_Climb_Ladders and Iron_Boots
+    Can Pull West Water Supply Lever: Clawshot and Can_Climb_Ladders and Can_Increase_Weight
   Locations:
-    Lakebed Temple West Water Supply Small Chest: Clawshot and Iron_Boots
-    Lakebed Temple West Water Supply Chest: Clawshot and Iron_Boots
+    Lakebed Temple West Water Supply Small Chest: Clawshot and Can_Increase_Weight # see note for east supply room chests
+    Lakebed Temple West Water Supply Chest: Clawshot and Can_Increase_Weight
   Exits:
     Lakebed Temple Outside West Waterwheel Room Southwest Near West Water Supply Room: Nothing
     Lakebed Temple Outside West Waterwheel Room Northwest Near West Water Supply Room: Nothing
@@ -388,23 +388,35 @@
 - Name: Lakebed Temple Underwater Maze Room Near Waterwheel Room
   Region: Lakebed Temple
   Exits:
-    Lakebed Temple Underwater Maze Room Near Big Key Room Lower: Zora_Armor and Iron_Boots and Water_Bombs
+    Lakebed Temple Underwater Maze Room Near Center: Can_Descend_Underwater
     Lakebed Temple West Waterwheel Room Lower Near Underwater Maze Room: Nothing
+
+- Name: Lakebed Temple Underwater Maze Room Near Center
+  Region: Lakebed Temple
+  Exits:
+    Lakebed Temple Underwater Maze Room Near Waterwheel Room: Nothing
+    Lakebed Temple Underwater Maze Room Near Big Key Room Lower: Can_Descend_Underwater and (Water_Bombs or Can_Defeat_Bomb_Fish)
 
 - Name: Lakebed Temple Underwater Maze Room Near Big Key Room Lower
   Region: Lakebed Temple
   Locations:
-    Lakebed Temple Underwater Maze Small Chest: Zora_Armor
+    Lakebed Temple Underwater Maze Small Chest: Nothing
   Exits:
-    Lakebed Temple Underwater Maze Room Near Waterwheel Room: Zora_Armor and Iron_Boots and Water_Bombs
-    Lakebed Temple Underwater Maze Room Near Big Key Room Upper: Zora_Armor and Iron_Boots and Water_Bombs
-    Lakebed Temple Big Key Room Lower: Zora_Armor and Iron_Boots
+    Lakebed Temple Underwater Maze Room Near Center: Can_Increase_Weight and Water_Bombs
+    Lakebed Temple Underwater Maze Room Near Big Key Room Upper: Can_Increase_Weight and Water_Bombs
+    Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel: Can_Descend_Underwater and Can_Refill_Air
+
+- Name: Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel
+  Region: Lakebed Temple
+  Exits:
+    Lakebed Temple Big Key Room Lower: Can_Increase_Weight
+    Lakebed Temple Underwater Maze Room Near Big Key Room Lower: Can_Refill_Air
 
 - Name: Lakebed Temple Underwater Maze Room Near Big Key Room Upper
   Region: Lakebed Temple
   Exits:
     Lakebed Temple Big Key Room Upper: Nothing
-    Lakebed Temple Underwater Maze Room Near Big Key Room Lower: Zora_Armor and Iron_Boots and Water_Bombs
+    Lakebed Temple Underwater Maze Room Near Big Key Room Lower: Can_Increase_Weight and Water_Bombs
 
 # LAKEBED TEMPLE BIG KEY ROOM
 
@@ -424,7 +436,7 @@
 - Name: Lakebed Temple Big Key Room Lower
   Region: Lakebed Temple
   Exits:
-    Lakebed Temple Underwater Maze Room Near Big Key Room Lower: Zora_Armor and Iron_Boots
+    Lakebed Temple Underwater Maze Room Near Big Key Room Tunnel: Can_Increase_Weight
 
 # LAKEBED TEMPLE BOSS ROOM
 

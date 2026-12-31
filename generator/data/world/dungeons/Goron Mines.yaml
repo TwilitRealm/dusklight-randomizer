@@ -77,7 +77,7 @@
 - Name: Goron Mines Magnet Ceiling Room Upper Near First Magnet Floor Room
   Region: Goron Mines
   Exits:
-    Goron Mines Magnet Ceiling Room Ceiling: Can_Attract_to_Magnet
+    Goron Mines Magnet Ceiling Room Ceiling: Can_Press_Heavy_Floor_Switch and Can_Attract_to_Magnet
     Goron Mines Magnet Ceiling Room Lower: Nothing
 
 - Name: Goron Mines Magnet Ceiling Room Ceiling
@@ -142,14 +142,22 @@
 
 # GORON MINES CRYSTAL SWITCH ROOM
 
-- Name: Goron Mines Crystal Switch Room Water Side
+- Name: Goron Mines Crystal Switch Room Water Side Lower
   Region: Goron Mines
   Locations:
     Goron Mines Crystal Switch Room Underwater Chest: Can_Increase_Weight
-    Goron Mines Crystal Switch Room Small Chest: Can_Increase_Weight and Can_Attract_to_Magnet
   Exits:
-    Goron Mines Crystal Switch Room Beamos Side: Can_Hit_Crystal_Switch_at_Range or (Can_Hit_Crystal_Switch and Can_Increase_Weight and Can_Attract_to_Magnet)
+    Goron Mines Crystal Switch Room Beamos Side: Can_Hit_Crystal_Switch_at_Range
+    Goron Mines Crystal Switch Room Water Side Upper: Can_Increase_Weight and Can_Press_Heavy_Floor_Switch and Can_Attract_to_Magnet
     Goron Mines Central Magnet Room Near Crystal Switch Room: Nothing
+
+- Name: Goron Mines Crystal Switch Room Water Side Upper
+  Region: Goron Mines
+  Locations:
+    Goron Mines Crystal Switch Room Small Chest: Nothing
+  Exits:
+    Goron Mines Crystal Switch Room Water Side Lower: Nothing
+    Goron Mines Crystal Switch Magnet Room Beamos Side: Can_Hit_Crystal_Switch
 
 - Name: Goron Mines Crystal Switch Room Beamos Side
   Region: Goron Mines

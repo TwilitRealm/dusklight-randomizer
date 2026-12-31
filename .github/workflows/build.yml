@@ -39,7 +39,7 @@ jobs:
             runner: windows-latest
             msvc_arch: amd64_arm64
           - platform: android-aarch64
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
             android_ndk: "29.0.14206865"
 
     steps:

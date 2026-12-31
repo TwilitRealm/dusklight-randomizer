@@ -91,6 +91,10 @@ Can Break Monkey Cage: Sword or Iron_Boots or Spinner or Ball_and_Chain or Wolf_
                        Bow or Clawshot or (Can_Do_Niche_Stuff and Shield_Attack)
 Can Cut Hanging Web: Clawshot or Bow or Gale_Boomerang or Ball_and_Chain
 Can Break Wooden Barrier: Sword or Can_Smash or Wolf_Link or Can_Use_Back_Slice_as_Sword
+Can Walk on Magnet: Iron_Boots
+Can Increase Weight: Iron_Boots or (Can_Do_Niche_Stuff and Magic_Armor)
+Can Press Heavy Floor Switch: Can_Increase_Weight or (Can_Do_Niche_Stuff and Ball_and_Chain)
+Can Descend Underwater: Can_Increase_Weight or Zora_Armor
 Can Refill Air: Zora_Armor # or glitched logic water bombs
 Can Cross Quicksand: Wolf_Link or Spinner
 Can Break Armor: Ball_and_Chain

@@ -656,3 +656,9 @@
   Options:
     - "Off": "Ball and Chain will not be required to break webs."
     - "On": "Ball and Chain may be required to break webs."
+
+- Name: Navigate Dark Caves
+  Default Option: "Off"
+  Options:
+    - "Off": "Lantern will be logically required to navigate Lake Hylia Long Cave."
+    - "On": "Lantern will not be required to navigate Lake Hylia Long Cave."

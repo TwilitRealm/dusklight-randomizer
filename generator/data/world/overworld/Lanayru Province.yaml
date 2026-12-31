@@ -591,25 +591,25 @@
 
 - Name: Lake Hylia Long Cave
   Locations:
-    Lake Lantern Cave First Chest: Can_Smash and Lantern
-    Lake Lantern Cave Second Chest: Can_Smash and Lantern
-    Lake Lantern Cave Third Chest: Can_Smash and Lantern
-    Lake Lantern Cave Fourth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Fifth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Sixth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Seventh Chest: Can_Smash and Lantern
-    Lake Lantern Cave Eighth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Ninth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Tenth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Eleventh Chest: Can_Smash and Lantern
-    Lake Lantern Cave Twelfth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Thirteenth Chest: Can_Smash and Lantern
-    Lake Lantern Cave Fourteenth Chest: Can_Smash and Lantern
-    Lake Lantern Cave End Lantern Chest: Can_Smash and Lantern
-    Lake Lantern Cave First Poe: Can_Smash and Lantern and Can_Use_Senses
-    Lake Lantern Cave Second Poe: Can_Smash and Lantern and Can_Use_Senses
-    Lake Lantern Cave Final Poe: Can_Smash and Lantern and Can_Use_Senses
-    Lake Lantern Cave Hint Sign: Can_Smash and Lantern
+    Lake Lantern Cave First Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Second Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Third Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Fourth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Fifth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Sixth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Seventh Chest: Can_Navigate_Dark_Caves and Can_Smash and Lantern
+    Lake Lantern Cave Eighth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Ninth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Tenth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Eleventh Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Twelfth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Thirteenth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave Fourteenth Chest: Can_Navigate_Dark_Caves and Can_Smash
+    Lake Lantern Cave End Lantern Chest: Can_Navigate_Dark_Caves and Can_Smash and Lantern
+    Lake Lantern Cave First Poe: Can_Navigate_Dark_Caves and Can_Smash and Can_Use_Senses
+    Lake Lantern Cave Second Poe: Can_Navigate_Dark_Caves and Can_Smash and Can_Use_Senses
+    Lake Lantern Cave Final Poe: Can_Navigate_Dark_Caves and Can_Smash and Can_Use_Senses
+    Lake Lantern Cave Hint Sign: Can_Navigate_Dark_Caves and Can_Smash
   Exits:
     Lake Hylia Cave Entrance: Nothing
 
